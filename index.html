@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة أحمد السيبراني لتعليم البرمجة والذكاء الاصطناعي</title>
+
+<link rel="icon" href="111.png" type="image/png" onerror="this.href='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>'">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ===== ربط ملفات CSS ===== -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- خلفية متوهجة -->
+<div class="glow-bg"></div>
+<div class="code-bg" id="codebg"></div>
+<div class="particles-container" id="particlesContainer"></div>
+
+<!-- ========================================== -->
+<!-- 🎯 شريط التنقل المطور مع علامة التوثيق 🎯 -->
+<!-- ========================================== -->
+<nav>
+<div class="nav-right">
+  <a href="#" class="logo" id="mainLogoNav">
+    <img src="111.png" alt="لوجو أحمد السيبراني" class="logo-img" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='flex'">
+    <div id="fallbackLogo" class="logo-img" style="display:none; align-items:center; justify-content:center; background:#09152e; border-color:#00bfff;"><i class="fas fa-user-shield" style="font-size:16px;"></i></div>
+    <span class="logo-text">أحمد السيبراني</span>
+    <span class="verified-badge" title="منصة موثقة ومعتمدة">
+      <i class="fas fa-check-circle"></i>
+    </span>
+  </a>
+  
+  <div class="auth-container" id="visitorAuthContainer">
+    <a href="#" class="btn-signup" id="openSignupBtn">
+      <i class="fas fa-user-plus"></i> 
+      <span class="desktop-only">اعمل حساب جديد!</span>
+      <span class="mobile-only">سجل</span>
+    </a>
+    <a href="#" class="btn-login" id="openLoginBtn">
+      <i class="fas fa-sign-in-alt"></i> 
+      <span class="desktop-only">سجل دخولك</span>
+      <span class="mobile-only">دخول</span>
+    </a>
+    <button class="btn-search-nav" id="openSearchBtn">
+      <i class="fas fa-search"></i>
+    </button>
+  </div>
+
+  <div class="user-profile-nav" id="studentProfileNav">
+    <div class="user-wallet" id="navUserWallet"><i class="fas fa-wallet"></i> <span>0 جنيه</span></div>
+    <span id="navStudentName" style="font-weight: bold; font-size: 15px;">اسم الطالب</span>
+    <div class="user-avatar" id="navAvatarCircle">أ</div>
+    <div class="user-dropdown-menu" id="userDropdownMenu">
+        <div class="dropdown-header">
+            <div class="student-name" id="menuStudentName">جاري التحميل...</div>
+            <div class="student-grade" id="menuStudentGrade">طالب المنصة</div>
+        </div>
+        <a href="#" class="dropdown-item" id="goToHomeBtnMenu"><i class="fas fa-home"></i> الصفحة الرئيسية</a>
+        <a href="#" class="dropdown-item" id="goToForumBtnMenu"><i class="fas fa-comments"></i> منتدى الطلبة</a>
+        <a href="#" class="dropdown-item" id="chargeCenterCodeBtnDrop"><i class="fas fa-bolt"></i> شحن كود سنتر</a>
+        <a href="#" class="dropdown-item" onclick="showNotification('يمكنك ربط كود السنتر بحسابك قريباً!', 'info')"><i class="fas fa-id-card"></i> ربط ID السنتر</a>
+        <a href="#" class="dropdown-item" id="openExemptionRequestFromMenuBtn"><i class="fas fa-hand-holding-heart"></i> طلب إعفاء</a>
+        <a href="#" class="dropdown-item" id="openProfileDashboardBtn"><i class="fas fa-user-cog"></i> حسابي</a>
+        <a href="#" class="dropdown-item" id="openWalletFromMenuBtn"><i class="fas fa-money-bill-wave"></i> رصيدي</a>
+        <a href="#" class="dropdown-item" id="goToMyCoursesBtnMenu"><i class="fas fa-book-open"></i> إشتراكاتي الكورسات</a>
+        <div class="dropdown-item logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-left">
+  <div class="nav-links" id="navLinks">
+    <a href="#" id="homeLinkNav" class="active-link">الرئيسية</a>
+    <a href="#courses-section" class="guest-only-link">الكورسات</a>
+    <a href="#wishes-section" class="guest-only-link">الخاتمة</a>
+    <a href="#social-section" class="guest-only-link">تابعنا</a>
+    <a href="#contact" class="guest-only-link">تواصل معنا</a>
+  </div>
+  <button id="theme-toggle" class="theme-toggle-btn">
+    <i class="fas fa-sun"></i>
+    <i class="fas fa-moon"></i>
+    <div class="toggle-ball"></div>
+  </button>
+  <button class="menu-toggle" id="menuToggleBtn">
+    <i class="fas fa-bars"></i>
+  </button>
+</div>
+</nav>
+
+<!-- ========================================== -->
+<!-- 🏠 المحتوى الرئيسي 🏠 -->
+<!-- ========================================== -->
+<main id="mainHomepageView">
+  <div id="visitorOnlyContent">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-badge">🚀 منصة تعليمية متطورة</div>
+        <h1>منصة <span>أحمد السيبراني</span></h1>
+        <p>منصة بها كل ما يحتاج إليه الطالب للتفوق في مادة البرمجة والذكاء الاصطناعي لطلاب البكالوريا المصرية والمراحل الثانوية</p>
+        <div class="btns">
+          <button class="btn primary pulse-btn" id="startLearningBtn"><i class="fas fa-rocket"></i> ابدأ التعلم</button>
+          <a href="#courses-section" class="btn secondary">الكورسات</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-number" data-target="5000">0</span><span class="stat-label">طالب مسجل</span></div>
+          <div class="stat-item"><span class="stat-number" data-target="150">0</span><span class="stat-label">محاضرة</span></div>
+          <div class="stat-item"><span class="stat-number" data-target="98">0</span><span class="stat-label">% رضا</span></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="circle">
+          <img src="111.png" alt="أحمد السيبراني" onerror="this.style.display='none'; document.getElementById('fallbackHeroImg').style.display='block'">
+          <div id="fallbackHeroImg" class="logo-fallback" style="display:none;"><i class="fas fa-user-ninja"></i></div>
+        </div>
+        <div class="floating-badge badge-1">🐍 بايثون</div>
+        <div class="floating-badge badge-2">🤖 ذكاء اصطناعي</div>
+        <div class="floating-badge badge-3">🛡️ أمن سيبراني</div>
+      </div>
+    </section>
+
+    <section class="section" id="courses-section">
+      <div class="section-header">
+        <h2 class="section-title">ماذا ستجد داخل المنصة?</h2>
+        <p class="section-subtitle">محاضرات تفاعلية، اختبارات، وموارد تعليمية متكاملة</p>
+      </div>
+      <div class="cards">
+        <div class="card protect-course" data-grade="الصف الأول الثانوي">
+          <div class="card-shine"></div>
+          <div class="card-icon-wrapper"><i class="fas fa-code"></i></div>
+          <h3>تعلم البرمجة</h3>
+          <p>للصف الأول الثانوي</p>
+        </div>
+        <div class="card protect-course" data-grade="الصف الثاني البكالوري">
+          <div class="card-shine"></div>
+          <div class="card-icon-wrapper"><i class="fas fa-robot"></i></div>
+          <h3>البرمجة والذكاء الاصطناعي</h3>
+          <p>للصف الثانى الثانوي والبكالوري</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-header">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p class="section-subtitle">نحن هنا لمساعدتك في أي وقت</p>
+      </div>
+      <div class="contact-container">
+        <div class="contact-card phone-click-card" data-phone="01025871164"><i class="fas fa-phone-alt"></i><span>01025871164</span><span class="contact-hint">اضغط للتواصل</span></div>
+        <div class="contact-card phone-click-card" data-phone="01019382904"><i class="fas fa-phone-alt"></i><span>01019382904</span><span class="contact-hint">اضغط للتواصل</span></div>
+        <div class="contact-card phone-click-card" data-phone="01019463829"><i class="fas fa-phone-alt"></i><span>01019463829</span><span class="contact-hint">اضغط للتواصل</span></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;" id="social-section">
+      <div class="section-header">
+        <h2 class="section-title">تابعنا</h2>
+        <p class="section-subtitle">كن جزءاً من مجتمعنا التعليمي</p>
+      </div>
+      <div class="social-icons">
+        <a href="https://web.facebook.com/ahmed151209" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/@1AhmedMahmoud" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/ahmed_151209/" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@ahmedalsaibrani" target="_blank" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </section>
+
+    <section class="wishes-section" id="wishes-section">
+      <div class="typing-text-container" id="typingText"></div>
+      <div class="sub-wishes">أحمد السيبراني يتمنى لكم التوفيق والنجاح ❤️</div>
+      <div class="rating-container">
+        <h3><i class="fas fa-star-half-alt"></i> قيّم تجربتك في المنصة:</h3>
+        <div class="stars">
+          <i class="far fa-star rating-star" data-value="1"></i>
+          <i class="far fa-star rating-star" data-value="2"></i>
+          <i class="far fa-star rating-star" data-value="3"></i>
+          <i class="far fa-star rating-star" data-value="4"></i>
+          <i class="far fa-star rating-star" data-value="5"></i>
+        </div>
+        <p id="ratingFeedback" style="font-size: 14px; color: var(--text-muted); min-height: 20px;"></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 📚 كورس الطالب المفعل -->
+  <section class="section" id="activeStudentCourses">
+    <div class="section-header">
+      <h2 class="section-title">كورساتك ومحاضراتك النشطة 📚</h2>
+      <p class="section-subtitle">تابع تقدمك الدراسي من هنا</p>
+    </div>
+    <div style="text-align: center; max-width: 900px; margin: 0 auto 40px auto;">
+      <span class="course-badge-level" id="activeStudentGradeText">الصف الأول الثانوي</span>
+      <p id="activeStudentWelcomeMessage" style="font-size: 20px; color: #00bfff; font-weight: bold; line-height: 1.8;"></p>
+      <div id="exemptionBadgeContainer" style="display: none; margin-top: 10px;">
+        <span style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white; padding: 8px 25px; border-radius: 50px; font-weight: 800; font-size: 16px; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);">
+          <i class="fas fa-hand-holding-heart"></i> معفى من الرسوم 🎉
+        </span>
+      </div>
+    </div>
+    <div class="cards" id="activeStudentCoursesContainer"></div>
+    <div style="text-align: center; margin-top: 40px;" id="profileQuizActionContainer">
+      <button class="btn primary" id="startInteractiveQuizBtn"><i class="fas fa-laptop-code"></i> حل اختبار تقييمي سريع 📝</button>
+    </div>
+
+    <div class="profile-widget-card" style="margin-top: 50px;">
+      <h3 style="font-size: 24px; color: #00bfff; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-terminal"></i> محرر الأكواد والـ IDE التفاعلي 💻
+      </h3>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">اكتب أكواد لغة جافا سكريبت أو الأوامر البرمجية هنا واختبرها بشكل فوري مع الكونسول المطور!</p>
+      <div class="cyber-ide-container">
+        <div>
+          <div class="code-editor-header">
+            <span style="color: #00bfff; font-weight: bold;"><i class="fab fa-js-square"></i> index.js</span>
+            <button class="btn primary" style="padding: 5px 15px; font-size: 13px;" onclick="executeCodeInIDE()"><i class="fas fa-play"></i> تشغيل الكود</button>
+          </div>
+          <textarea id="cyberCodeEditor" class="code-editor-textarea" placeholder="// اكتب كود جافا سكريبت هنا&#10;// مثال:&#10;let greeting = 'أحمد السيبراني يرحب بك!';&#10;console.log(greeting);"></textarea>
+        </div>
+        <div>
+          <div class="code-editor-header" style="border-bottom-color: #10b981;">
+            <span style="color: #10b981; font-weight: bold;"><i class="fas fa-terminal"></i> Terminal Output</span>
+            <button class="btn secondary" style="padding: 5px 15px; font-size: 13px; border-color: #10b981; color: #10b981;" onclick="clearIDETerminal()"><i class="fas fa-trash"></i> مسح الشاشة</button>
+          </div>
+          <div id="ideTerminal" class="terminal-output">[🚀 Ahmad Cybernetic Engine Active... Ready to debug code!]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-widget-card" style="margin-top: 30px;">
+      <h3 style="font-size: 24px; color: #ffcc00; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+        <i class="fas fa-robot"></i> المنقذ السيبراني الذكي المطور (AI Gemini) 🤖
+      </h3>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">اسأل مساعد المستر أحمد السيبراني المدعوم بأقوى محركات الذكاء الاصطناعي ليجيبك فوراً ويشرح لك الأكواد بالتفصيل!</p>
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="post-avatar" style="background: linear-gradient(135deg, #00bfff, #a855f7); width: 35px; height: 35px; font-size: 14px;"><i class="fas fa-user-shield"></i></div>
+          <div><div style="font-weight: bold; font-size: 14px; color: white;">المساعد السيبراني للمستر أحمد</div>
+          <div style="font-size: 11px; color: #10b981;"><i class="fas fa-circle" style="font-size: 8px;"></i> متصل عبر Gemini</div></div>
+        </div>
+        <div id="chatMessagesBox" class="chat-messages">
+          <div class="chat-msg bot">🤖 أهلاً بك يا بطل! أنا المساعد الذكي الخاص بالمستر أحمد السيبراني. اسألني في البرمجة، بايثون، هياكل البيانات، الذكاء الاصطناعي، أو الأمن السيبراني وسأقوم بتبسيط كل شيء لك خطوة بخطوة! 😉</div>
+        </div>
+        <div class="chat-input-bar">
+          <input type="text" id="chatInputText" placeholder="اكتب سؤالك البرمجي هنا..." onkeypress="handleChatKeyPress(event)">
+          <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i> إرسال</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================== -->
+<!-- 👤 واجهة حساب الطالب 👤 -->
+<!-- ========================================== -->
+<section id="studentProfileView">
+  <div class="profile-layout-grid">
+    <div class="profile-main-area" style="display: flex; flex-direction: column; gap: 30px;">
+      <div id="profileTabContent" class="profile-tab-section">
+        <div class="profile-widget-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+          <div style="display: flex; flex-direction: column; gap: 15px;">
+            <div style="background: rgba(0, 191, 255, 0.1); color: #00bfff; padding: 6px 15px; border-radius: 20px; font-weight: bold; width: fit-content; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-user-circle"></i> ملف المستخدم
+            </div>
+            <h2 id="dbStudentFullName" style="font-size: 28px; font-weight: bold; color: white;">جاري التحميل...</h2>
+            <div id="dbStudentPhone" style="font-size: 18px; color: var(--text-muted); display: flex; align-items: center; gap: 10px;"><i class="fas fa-phone-alt" style="color: #00bfff;"></i> جاري جلب الهاتف...</div>
+            <div id="dbStudentEmail" style="font-size: 18px; color: var(--text-muted); display: flex; align-items: center; gap: 10px;"><i class="fas fa-envelope" style="color: #00bfff;"></i> جاري جلب البريد...</div>
+            <div id="dbStudentSchool" style="font-size: 16px; color: #cbd5e1; display: flex; align-items: center; gap: 10px;"><i class="fas fa-school" style="color: #00bfff;"></i> المدرسة: <span>غير محدد</span></div>
+            <div id="dbStudentGovernorate" style="font-size: 16px; color: #cbd5e1; display: flex; align-items: center; gap: 10px;"><i class="fas fa-map-marker-alt" style="color: #00bfff;"></i> المحافظة: <span>غير محدد</span></div>
+            <div id="dbStudentFatherPhone" style="font-size: 16px; color: #cbd5e1; display: flex; align-items: center; gap: 10px;"><i class="fas fa-user-shield" style="color: #00bfff;"></i> هاتف ولي الأمر: <span>غير محدد</span></div>
+            <div id="dbStudentGrade" style="font-size: 16px; color: #ffcc00; display: flex; align-items: center; gap: 10px;"><i class="fas fa-graduation-cap" style="color: #ffcc00;"></i> الصف الدراسي: <span>غير محدد</span></div>
+            <div style="margin-top: 15px; display: flex; gap: 15px; flex-wrap: wrap;">
+              <button id="goToWalletTabDirectBtn" style="background: #e21d60; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer;">لو شحنت كود، يمكنك استلام الرصيد هنا</button>
+              <button id="goToExemptionFromProfileBtn" style="background: #8b5cf6; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-hand-holding-heart"></i> طلب إعفاء
+              </button>
+            </div>
+          </div>
+          <div style="border: 2px dashed rgba(255,255,255,0.1); border-radius: 12px; padding: 25px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.01); width: 140px; height: 140px;">
+            <i class="fas fa-id-card" style="font-size: 90px; color: rgba(255,255,255,0.15);"></i>
+          </div>
+        </div>
+
+        <div class="profile-widget-card">
+          <h3 style="font-size: 22px; font-weight: bold; color: #00bfff; margin-bottom: 25px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <i class="fas fa-star" style="color: #ffcc00;"></i> احصائيات كورساتك الفعلية <i class="fas fa-star" style="color: #ffcc00;"></i>
+          </h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; text-align: center; justify-items: center;">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <div id="circleAverageScore" class="profile-circle-progress" style="background: conic-gradient(#a855f7 0%, #020b1e 0);">
+                <div class="profile-inner-circle"><span id="textAverageScore" style="font-size: 22px; font-weight: bold; color: white;">0 %</span><span id="labelAverageScore" style="font-size: 12px; color: #a855f7; font-weight: bold;">لا نتائج</span></div>
+              </div>
+              <span style="font-weight: bold; font-size: 15px; color: #e2e8f0;">متوسط نتائج الامتحانات</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <div id="circleExamsCompleted" class="profile-circle-progress" style="background: conic-gradient(#00aeef 0%, #020b1e 0);">
+                <div class="profile-inner-circle"><span id="textExamsCompleted" style="font-size: 22px; font-weight: bold; color: white;">0 %</span><span id="labelExamsCompleted" style="font-size: 12px; color: #00aeef; font-weight: bold;">ابدأ بسرعة!</span></div>
+              </div>
+              <span style="font-weight: bold; font-size: 15px; color: #e2e8f0;">الاختبارات المنتهية</span>
+              <span id="badgeExamsCount" style="background: #111d42; color: #00aeef; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;">0 امتحان من 142</span>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
+              <div id="circleVideosWatched" class="profile-circle-progress" style="background: conic-gradient(#ec4899 0%, #020b1e 0);">
+                <div class="profile-inner-circle"><span id="textVideosWatched" style="font-size: 22px; font-weight: bold; color: white;">0 %</span><span id="labelVideosWatched" style="font-size: 12px; color: #ec4899; font-weight: bold;">يلا ابدأ!</span></div>
+              </div>
+              <span style="font-weight: bold; font-size: 15px; color: #e2e8f0;">الفيديوهات المشاهدة</span>
+              <span id="badgeVideosCount" style="background: #111d42; color: #ec4899; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold;">0 فيديو من 290</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-widget-card">
+          <h3 style="font-size: 22px; font-weight: bold; color: #ffcc00; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-trophy"></i> لوحة المتصدرين والأبطال للأسبوع الحالي 🏆
+          </h3>
+          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">تنافس مع زملائك للحصول على الصدارة! يتم زيادة نقاطك تلقائياً عند حل الاختبارات بنجاح.</p>
+          <div style="overflow-x: auto;">
+            <table class="leaderboard-table">
+              <thead><tr style="color: #00bfff; font-weight: bold;"><th>الترتيب</th><th>اسم الطالب</th><th>المرحلة الدراسية</th><th>إجمالي النقاط</th></tr></thead>
+              <tbody id="leaderboardTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="profile-widget-card" style="display: flex; flex-direction: column; gap: 15px;">
+          <h3 style="font-size: 22px; font-weight: bold; color: #00bfff; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-chart-line"></i> احصائياتك الفعلية علي المنصة
+          </h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: rgba(2, 11, 30, 0.4); border-radius: 8px;">
+              <span style="font-size: 16px; font-weight: bold; color: white;">إجمالي مدة فتح المحاضرات</span>
+              <span id="statLectureTime" style="background: #ec4899; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px;">0 دقيقة</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: rgba(2, 11, 30, 0.4); border-radius: 8px;">
+              <span style="font-size: 16px; font-weight: bold; color: white;">إجمالي عدد مرات مشاهدة الفيديوهات</span>
+              <span id="statVideoViews" style="background: #eab308; color: black; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px;">0 مرة</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: rgba(2, 11, 30, 0.4); border-radius: 8px;">
+              <span style="font-size: 16px; font-weight: bold; color: white;">إجمالي عدد مرات فتح الاختبار</span>
+              <span id="statExamOpens" style="background: #00bfff; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px;">0 مرة</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: rgba(2, 11, 30, 0.4); border-radius: 8px;">
+              <span style="font-size: 16px; font-weight: bold; color: white;">إجمالي عدد مرات إنهاء الاختبارات</span>
+              <span id="statExamsCompleted" style="background: #a855f7; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px;">0 مرة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-widget-card" id="certificateWidgetCardSection" style="display: none;">
+          <h3 style="font-size: 22px; font-weight: bold; color: #ffcc00; margin-bottom: 10px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-award"></i> شهادتك الرسمية التقديرية المعتمدة 🎓</h3>
+          <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">تهانينا الحارة! لقد حققت مستوى تفوق أعلى من 80% في التقييمات.</p>
+          <div class="certificate-frame" id="platformPrintCertificateBox">
+            <div style="border: 2px solid #0c1a30; padding: 25px; background: #fafbfc;">
+              <h1 style="font-size: 28px; font-weight: 800; color: #0c1a30;">شهادة اجتياز وتفوق رقمية</h1>
+              <p style="font-size: 14px; color: #4a5568; margin-bottom: 20px; font-weight: 600;">تمنحها منصة المستر أحمد السيبراني للعلوم البرمجية</p>
+              <p style="font-size: 16px; color: #2d3748; margin-bottom: 10px;">نشهد أن البطل / البطلة :</p>
+              <h2 id="certStudentName" style="font-size: 26px; font-weight: 800; color: #00aeef; border-bottom: 2px solid #cbd5e1; display: inline-block; padding: 0 40px; margin-bottom: 15px;">طالب متفوق</h2>
+              <p style="font-size: 15px; color: #2d3748; line-height: 1.8; max-width: 500px; margin: 0 auto 25px auto;">
+                قد أكمل مساره البرمجي والتقني بنجاح وتفوق، واجتاز جميع متطلبات التقييم النهائي في مادة <strong style="color: #0c1a30;">البرمجة والذكاء الاصطناعي</strong> بمعدل تراكمي متميز ومستحق.
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; border-top: 1px dashed #cbd5e1; padding-top: 20px;">
+                <div style="text-align: right;"><span style="font-size: 12px; color: #718096; display: block;">مؤسس المنصة</span><strong style="color: #0c1a30; font-size: 14px;">م. أحمد السيبراني</strong></div>
+                <div><div style="width: 80px; height: 80px; border-radius: 50%; border: 3px double #ffcc00; display: inline-flex; align-items: center; justify-content: center;"><i class="fas fa-award" style="font-size: 35px; color: #ffcc00;"></i></div></div>
+                <div style="text-align: left;"><span style="font-size: 12px; color: #718096; display: block;">تاريخ الاعتماد</span><strong style="color: #0c1a30; font-size: 14px;" id="certIssueDate">2026/06/18</strong></div>
+              </div>
+            </div>
+          </div>
+          <button class="btn primary" style="width: 100%; margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 8px;" onclick="printPlatformCertificate()"><i class="fas fa-print"></i> طباعة الشهادة الورقية أو حفظها كـ PDF 📜</button>
+        </div>
+      </div>
+
+      <div id="walletTabContent" class="profile-tab-section" style="display: none; flex-direction: column; gap: 30px;">
+        <div class="profile-widget-card" style="display: flex; justify-content: space-between; align-items: stretch; flex-wrap: wrap; gap: 20px;">
+          <div style="flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 15px;">
+            <div style="background: rgba(0, 191, 255, 0.1); color: #00bfff; padding: 6px 15px; border-radius: 20px; font-weight: bold; width: fit-content; font-size: 14px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-wallet"></i> إدارة المحفظة والعملات المتاحة</div>
+            <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 5px; text-align: right;">
+                <label for="walletAmountInput" style="font-size: 14px; font-weight: bold; color: #cbd5e1;">المبلغ الذي تريد شحنه (جنيه)</label>
+                <input type="number" id="walletAmountInput" style="background: var(--bg-dark); border: 1px solid rgba(0,191,255,0.3); padding: 12px; border-radius: 8px; color: white; outline: none; font-size: 18px; text-align: center; width: 100%;" value="0">
+              </div>
+              <button id="instantChargeWalletBtn" style="background: #2563eb; color: white; border: none; padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px; align-self: flex-end; height: 50px;">شحن المحفظة! (فوري)</button>
+            </div>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); margin: 15px 0;"></div>
+            <div style="text-align: right;">
+              <div style="font-size: 18px; font-weight: bold; color: white; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                أو : <button id="chargeCenterCodeBtn" style="background: var(--secondary-color); color: white; border: none; padding: 8px 18px; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 8px;"><i class="fas fa-id-card"></i> شحن كود سنتر</button>
+              </div>
+              <span style="font-size: 13px; color: var(--text-muted); display: block; margin-top: 5px;">استخدم الأزرار بالأعلى إذا كان لديك كود شحن مطبوع من السنتر (الكود التجريبي: SAIBRANI2026)</span>
+            </div>
+          </div>
+          <div style="border: 2px dashed rgba(255,255,255,0.1); border-radius: 12px; padding: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255,255,255,0.01); width: 180px; text-align: center;">
+            <i class="fas fa-coins" style="font-size: 50px; color: #ffcc00; margin-bottom: 10px;"></i>
+            <span style="font-size: 13px; color: #cbd5e1;">الرصيد الحالي</span>
+            <h3 id="profileWalletBalanceText" style="font-size: 28px; font-weight: bold; color: #ffcc00; margin-top: 5px;">0 جنيه</h3>
+          </div>
+        </div>
+        <div class="profile-widget-card" style="padding: 20px; overflow-x: auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+            <h3 style="font-size: 18px; font-weight: bold; color: white; display: flex; align-items: center; gap: 8px;"><i class="fas fa-receipt" style="color: #00bfff;"></i> تاريخ الفواتير وعمليات الدفع</h3>
+            <button id="downloadBillingExcelBtn" style="background: #10b981; color: white; border: none; padding: 8px 15px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px;"><i class="fas fa-file-excel"></i> تحميل ملف إكسيل</button>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; text-align: right; min-width: 700px;">
+            <thead><tr style="border-bottom: 1px solid rgba(255,255,255,0.1); color: #00bfff;"><th style="padding: 12px 10px;">رقم الفاتورة</th><th style="padding: 12px 10px;">طريقة الدفع</th><th style="padding: 12px 10px;">وقت الدفع</th><th style="padding: 12px 10px;">حالة الدفع</th><th style="padding: 12px 10px;">اجمالي سعر الفاتورة</th><th style="padding: 12px 10px;">التسلسل</th></tr></thead>
+            <tbody id="billingHistoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <div class="profile-sidebar-menu" id="profileSidebarMenu">
+      <button class="profile-menu-btn active" id="btnTabProfile" onclick="switchProfileTab('profile')"><i class="fas fa-user-circle"></i> ملف المستخدم</button>
+      <button class="profile-menu-btn" id="sidebarExemptionBtn"><i class="fas fa-hand-holding-heart"></i> طلب إعفاء</button>
+      <button class="profile-menu-btn" id="sidebarChargeCenterBtn"><i class="fas fa-bolt"></i> شحن كود سنتر</button>
+      <button class="profile-menu-btn" onclick="showNotification('يمكنك ربط كود السنتر بحسابك قريباً!', 'info')"><i class="fas fa-id-card"></i> ربط ID السنتر</button>
+      <button class="profile-menu-btn" id="btnTabWallet" onclick="switchProfileTab('wallet')"><i class="fas fa-wallet"></i> رصيدي</button>
+      <button class="profile-menu-btn" id="dbGoToCoursesBtn"><i class="fas fa-book-open"></i> كورساتي</button>
+      <button class="profile-menu-btn" onclick="showNotification('آخر دخول مسجل من جهازك الحالي بنجاح وآمن.', 'success')"><i class="fas fa-shield-alt"></i> الأمان</button>
+      <button class="profile-menu-btn" onclick="showNotification('تفاصيل المشاهدات ستظهر هنا قريباً', 'info')"><i class="fas fa-eye"></i> المشاهدات</button>
+      <button class="profile-menu-btn" onclick="switchProfileTab('wallet')"><i class="fas fa-receipt"></i> الفواتير</button>
+      <button class="profile-menu-btn" onclick="showNotification('الاشتراك الحالي: مفعل ونشط لعام 2026', 'success')"><i class="fas fa-check-double"></i> الاشتراكات</button>
+      <button class="profile-menu-btn" onclick="showNotification('لا توجد اختبارات منتهية بعد.', 'info')"><i class="fas fa-poll-h"></i> نتائج الامتحانات</button>
+      <button class="profile-menu-btn" onclick="showNotification('لم تجتاز أي اختبارات تقييم حالية.', 'info')"><i class="fas fa-star"></i> نتائج التقييم</button>
+      <button class="profile-menu-btn" onclick="showNotification('الواجب القادم متاح مع المحاضرة القادمة.', 'info')"><i class="fas fa-pen-alt"></i> نتائج الواجب</button>
+      <button class="profile-menu-btn" onclick="showNotification('لا يوجد أي امتحانات مخصصة حالياً.', 'info')"><i class="fas fa-clock"></i> امتحان خاص</button>
+      <button class="profile-menu-btn" onclick="showNotification('سيتم تفعيل بنك الأسئلة المطور قريباً', 'info')"><i class="fas fa-folder-open"></i> بنك الاسئلة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 📄 صفحة طلبات الإعفاء -->
+<!-- ========================================== -->
+<section id="exemptionRequestsView" style="display: none; padding: 50px 7%; min-height: 90vh;">
+  <div class="forum-header-bar">
+    <div class="forum-title"><i class="fas fa-hand-holding-heart" style="color: #8b5cf6;"></i> <span>طلبات الإعفاء</span></div>
+    <button class="btn-back-home" id="btnBackFromExemption"><i class="fas fa-arrow-right"></i> العودة للخلف</button>
+  </div>
+  <div class="forum-welcome-banner" style="border-color: #8b5cf6; background: rgba(139, 92, 246, 0.03);">
+    <h2 style="color: #8b5cf6;">🙏 طلب إعفاء من رسوم الكورسات</h2>
+    <p style="color: var(--text-muted);">هذا الطلب مخصص للطلاب <strong style="color: #ffcc00;">الأيتام</strong> لتقديم طلب إعفاء من رسوم الكورسات الدراسية.</p>
+  </div>
+  <div class="profile-widget-card" style="border-color: rgba(139, 92, 246, 0.3);">
+    <h3 style="color: #8b5cf6; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-file-upload"></i> <span id="exemptionFormTitle">بيانات طلب الإعفاء</span></h3>
+    <form id="exemptionRequestForm" style="display: flex; flex-direction: column; gap: 25px;">
+      <div class="input-field-group"><input type="text" id="exemptionFatherName" placeholder="اسم الوالد المتوفى" required><i class="fas fa-user field-icon"></i></div>
+      <div class="input-field-group"><input type="tel" id="exemptionFatherPhone" placeholder="رقم هاتف الوالد المتوفى (اختياري)"><i class="fas fa-phone field-icon"></i></div>
+      <div class="input-field-group"><input type="text" id="exemptionNationalId" placeholder="الرقم القومي للوالد المتوفى" required><i class="fas fa-id-card field-icon"></i></div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-weight: bold; color: #cbd5e1; font-size: 14px;"><i class="fas fa-file-pdf" style="color: #ef4444;"></i> إرفاق صورة شهادة وفاة الوالد</label>
+        <input type="file" id="exemptionDeathCertificate" accept=".pdf,.jpg,.jpeg,.png" required style="background: var(--bg-dark); border: 1px dashed rgba(139, 92, 246, 0.3); padding: 15px; border-radius: 8px; color: white; cursor: pointer;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-weight: bold; color: #cbd5e1; font-size: 14px;"><i class="fas fa-id-card" style="color: #3b82f6;"></i> إرفاق صورة بطاقة الرقم القومي للوالد</label>
+        <input type="file" id="exemptionFatherId" accept=".pdf,.jpg,.jpeg,.png" required style="background: var(--bg-dark); border: 1px dashed rgba(139, 92, 246, 0.3); padding: 15px; border-radius: 8px; color: white; cursor: pointer;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label style="font-weight: bold; color: #cbd5e1; font-size: 14px;"><i class="fas fa-file-alt" style="color: #10b981;"></i> إرفاق مستند إثبات صلة القرابة</label>
+        <input type="file" id="exemptionBirthCertificate" accept=".pdf,.jpg,.jpeg,.png" required style="background: var(--bg-dark); border: 1px dashed rgba(139, 92, 246, 0.3); padding: 15px; border-radius: 8px; color: white; cursor: pointer;">
+      </div>
+      <button type="submit" class="btn primary" style="width: 100%; background: linear-gradient(135deg, #8b5cf6, #6d28d9);"><i class="fas fa-paper-plane"></i> إرسال طلب الإعفاء</button>
+    </form>
+  </div>
+  <div class="profile-widget-card" style="border-color: rgba(139, 92, 246, 0.2); margin-top: 30px;">
+    <h3 style="color: #ffcc00; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;"><i class="fas fa-clock"></i> حالة طلبك الحالي</h3>
+    <div id="exemptionStatusContainer" style="padding: 20px; background: rgba(2, 11, 30, 0.4); border-radius: 12px; text-align: center;">
+      <div style="font-size: 48px; margin-bottom: 10px;">📋</div>
+      <p style="font-size: 18px; font-weight: bold; color: #cbd5e1;" id="exemptionStatusText">لا توجد طلبات إعفاء سابقة</p>
+      <p style="color: var(--text-muted);" id="exemptionStatusSubText">يمكنك تقديم طلب جديد من خلال النموذج أعلاه.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 💬 واجهة منتدى الطلبة 💬 -->
+<!-- ========================================== -->
+<section id="studentForumView" style="display: none;">
+  <div class="forum-header-bar">
+    <div class="forum-title">منتدى طلاب <span>أحمد السيبراني</span> 💬</div>
+    <button class="btn-back-home" id="btnBackFromForum"><i class="fas fa-arrow-right"></i> العودة للخلف</button>
+  </div>
+
+  <div class="forum-welcome-banner">
+    <h2>🌟 أهلاً بك في صفحة منتدى الطلبة</h2>
+    <p>شارك زملائك بالأسئلة والاستفسارات، وأجب عن الأسئلة المتاحة لتبادل المعرفة 🚀</p>
+  </div>
+
+  <div class="forum-input-card">
+    <h3><i class="fas fa-pen-nib"></i> هل لديك سؤال؟ اكتبه هنا وشاركه مع زملائك:</h3>
+    
+    <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap;">
+      <label style="background: rgba(0, 191, 255, 0.1); border: 1px dashed rgba(0, 191, 255, 0.3); padding: 8px 15px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; transition: all 0.3s ease;">
+        <i class="fas fa-image" style="color: #00bfff;"></i>
+        <span>إضافة صورة</span>
+        <input type="file" id="forumImageInput" accept="image/*" style="display: none;" onchange="previewForumImage(this)">
+      </label>
+      <span id="forumImagePreview" style="font-size: 13px; color: var(--text-muted);"></span>
+    </div>
+    
+    <textarea id="forumQuestionInput" class="forum-textarea" placeholder="اكتب سؤالك هنا بالتفصيل..."></textarea>
+    <div style="text-align: left;">
+      <button class="btn-publish-question" id="btnPublishQuestion">
+        <i class="fas fa-paper-plane"></i> نشر السؤال الآن
+      </button>
+    </div>
+  </div>
+
+  <div class="questions-section-title">
+    <i class="fas fa-stream"></i> آخر الأسئلة والمناقشات في المنتدى
+  </div>
+  <div class="forum-posts-container" id="forumPostsContainer"></div>
+</section>
+
+<!-- ========================================== -->
+<!-- 📚 صفحة عرض المحاضرات 📚 -->
+<!-- ========================================== -->
+<section id="courseLecturesView" style="display: none; padding: 50px 7%; min-height: 90vh;">
+  <div class="forum-header-bar">
+    <div class="forum-title"><i class="fas fa-book-open" style="color: #00bfff;"></i> <span id="lectureCourseTitle">كورس بايثون</span></div>
+    <button class="btn-back-home" id="btnBackFromLectures"><i class="fas fa-arrow-right"></i> العودة للكورسات</button>
+  </div>
+  <div class="forum-welcome-banner" style="text-align: right;">
+    <h2 id="lectureCourseSubTitle" style="color: #ffcc00;">📖 محاضرات الكورس</h2>
+    <p id="lectureCourseDesc" style="color: var(--text-muted);">هنا ستجد جميع محاضرات الكورس مرتبة حسب التسلسل الدراسي</p>
+  </div>
+  <div id="lecturesListContainer" class="forum-posts-container"></div>
+</section>
+
+<!-- ========================================== -->
+<!-- 📺 صفحة عرض المحاضرة الفردية 📺 -->
+<!-- ========================================== -->
+<section id="lecturePlayerView" style="display: none; padding: 50px 7%; min-height: 90vh;">
+  <div class="forum-header-bar">
+    <div class="forum-title"><i class="fas fa-video" style="color: #ffcc00;"></i> <span id="lecturePlayerTitle">المحاضرة الأولى</span></div>
+    <button class="btn-back-home" id="btnBackToLectures"><i class="fas fa-arrow-right"></i> العودة للمحاضرات</button>
+  </div>
+  <div style="background: var(--card-dark); border-radius: 15px; overflow: hidden; border: 1px solid rgba(0, 191, 255, 0.2); margin-bottom: 30px;">
+    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000;">
+      <iframe id="lectureVideoFrame" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="profile-widget-card" style="text-align: right;">
+    <h3 id="lecturePlayerSubTitle" style="color: #00bfff; font-size: 22px; margin-bottom: 10px;">عنوان المحاضرة</h3>
+    <p id="lecturePlayerDescription" style="color: var(--text-muted); line-height: 1.8; font-size: 16px;">وصف المحاضرة التفصيلي هنا...</p>
+    <div style="margin-top: 20px; display: flex; gap: 15px; flex-wrap: wrap;">
+      <button class="btn primary" onclick="markLectureAsWatched()" style="background: #10b981;"><i class="fas fa-check-circle"></i> تم مشاهدة المحاضرة</button>
+      <button class="btn secondary" onclick="downloadLectureMaterial()"><i class="fas fa-download"></i> تحميل مادة المحاضرة</button>
+    </div>
+  </div>
+  <div class="profile-widget-card" style="text-align: right;">
+    <h3 style="color: #ffcc00; font-size: 20px; margin-bottom: 15px;"><i class="fas fa-question-circle"></i> أسئلة حول المحاضرة</h3>
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <input type="text" id="lectureQuestionInput" placeholder="اكتب سؤالك عن المحاضرة..." style="flex: 1; background: var(--bg-dark); border: 1px solid rgba(0,191,255,0.2); padding: 12px; border-radius: 8px; color: white; outline: none;">
+      <button class="btn primary" onclick="askLectureQuestion()" style="padding: 12px 20px;">اسأل</button>
+    </div>
+    <div id="lectureQuestionsContainer"><p style="color: var(--text-muted); font-size: 14px;">لا توجد أسئلة حتى الآن، كن أول من يسأل! 💡</p></div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 📌 تذييل الصفحة 📌 -->
+<!-- ========================================== -->
+<footer>
+  <div class="footer-copyright">جميع الحقوق محفوظة © منصة أحمد السيبراني 2026</div>
+</footer>
+
+<!-- ========================================== -->
+<!-- 🎯 العناصر العائمة 🎯 -->
+<!-- ========================================== -->
+<a class="whatsapp" href="https://wa.me/201025871164" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<div class="note-float-widget">
+  <button class="btn-note-float" id="notepadTriggerBtn"><i class="fas fa-edit"></i></button>
+  <span class="note-float-tooltip">اضغط هنا عشان تكتب ملاحظاتك</span>
+</div>
+
+<!-- ========================================== -->
+<!-- 📝 مودال المفكرة 📝 -->
+<!-- ========================================== -->
+<div id="notepadModal" class="modal-overlay">
+  <div class="modal-box" style="max-width: 500px; padding: 25px;">
+    <span class="close-modal" id="closeNotepadBtn">&times;</span>
+    <h2 class="login-title" style="color: #00bfff; display: flex; align-items: center; gap: 10px;"><i class="fas fa-edit" style="color: #ffcc00;"></i> مفكرة الطالب الذكية 📝</h2>
+    <p class="login-desc" style="margin-bottom: 15px;">اكتب ملاحظاتك المهمة أو الأكواد البرمجية هنا وسيتم حفظها تلقائياً!</p>
+    <textarea id="notepadTextArea" class="forum-textarea" style="min-height: 200px; text-align: right; direction: rtl;" placeholder="اكتب ملاحظات الحصة هنا..."></textarea>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+      <span id="notepadStatus" style="color: #10b981; font-size: 13px; font-weight: bold; display: none;"><i class="fas fa-check-double"></i> تم الحفظ تلقائياً...</span>
+      <button class="btn primary" id="saveNotepadBtn" style="padding: 10px 25px; font-size: 14px; margin-right: auto;"><i class="fas fa-save"></i> حفظ الملاحظات</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 💳 مودال بوابة الدفع 💳 -->
+<!-- ========================================== -->
+<div id="paymentGatewayModal" class="modal-overlay">
+  <div class="modal-box" style="max-width: 600px; padding: 30px;">
+    <span class="close-modal" id="closePaymentGatewayBtn">&times;</span>
+    <h2 class="login-title" style="color: #00bfff; text-align: center;"><i class="fas fa-credit-card" style="color: #ffcc00;"></i> بوابة الدفع الإلكتروني الآمنة 💳</h2>
+    <p class="login-desc" style="text-align: center;">اختر طريقة الدفع المفضلة لإتمام عملية شحن رصيد بقيمة <span id="paymentGatewayAmountText" style="color: #ffcc00; font-weight: bold;">0 جنيه</span></p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 25px;">
+      <button class="payment-method-tab active" onclick="switchPaymentMethod('instapay')"><i class="fas fa-mobile-alt"></i> إنستا باي</button>
+      <button class="payment-method-tab" onclick="switchPaymentMethod('cash')"><i class="fas fa-wallet"></i> كاش موبايل</button>
+      <button class="payment-method-tab" onclick="switchPaymentMethod('fawry')"><i class="fas fa-store"></i> فوري</button>
+    </div>
+    <div id="paymentContentInstapay" class="payment-method-content" style="display: block;">
+      <div style="background: rgba(0, 191, 255, 0.05); border: 1px solid rgba(0, 191, 255, 0.2); padding: 20px; border-radius: 12px; text-align: right;">
+        <p style="font-weight: bold; margin-bottom: 15px; color: #ffffff;"><i class="fas fa-info-circle" style="color: #00bfff;"></i> تفاصيل التحويل عبر InstaPay:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+          <div style="display: flex; justify-content: space-between; background: #020b1e; padding: 12px; border-radius: 6px;"><span style="color: #a3aed0; font-size: 14px;">عنوان إنستا باي:</span><span style="font-weight: bold; color: #ffcc00;" id="instapayAddressVal">ahmedmahmoud2009</span></div>
+          <div style="display: flex; justify-content: space-between; background: #020b1e; padding: 12px; border-radius: 6px;"><span style="color: #a3aed0; font-size: 14px;">رقم إنستا باي:</span><span style="font-weight: bold; color: #ffcc00;" id="instapayPhoneVal">01019382904</span></div>
+          <div style="display: flex; justify-content: space-between; background: #020b1e; padding: 12px; border-radius: 6px;"><span style="color: #a3aed0; font-size: 14px;">اسم صاحب الحساب:</span><span style="font-weight: bold; color: #ffffff;">أحمد محمود فرج</span></div>
+        </div>
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; color: #cbd5e1;">الرقم الذي قمت بالتحويل منه (11 رقم):</label>
+        <input type="tel" id="instapaySenderNumber" placeholder="اكتب الـ 11 رقم هنا" maxlength="11" style="background: #020b1e; border: 1px solid rgba(0, 191, 255, 0.2); width: 100%; padding: 10px; border-radius: 8px; color: white; margin-bottom: 15px; text-align: center; font-weight: bold;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; color: #cbd5e1;">ارفق صورة تأكيد التحويل:</label>
+        <input type="file" id="instapayScreenshot" accept="image/*" style="background: #020b1e; border: 1px dashed rgba(255,255,255,0.2); width: 100%; padding: 10px; border-radius: 8px; color: white; cursor: pointer;">
+      </div>
+    </div>
+    <div id="paymentContentCash" class="payment-method-content" style="display: none;">
+      <div style="background: rgba(0, 191, 255, 0.05); border: 1px solid rgba(0, 191, 255, 0.2); padding: 20px; border-radius: 12px; text-align: right;">
+        <p style="font-weight: bold; margin-bottom: 15px; color: #ffffff;"><i class="fas fa-info-circle" style="color: #00bfff;"></i> تحويل عبر المحفظة الإلكترونية:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+          <div style="display: flex; justify-content: space-between; background: #020b1e; padding: 12px; border-radius: 6px;">
+            <span style="color: #a3aed0; font-size: 14px;">اختر رقم الكاش المستلم:</span>
+            <select id="cashNumberSelect" onchange="document.getElementById('cashNumberVal').innerText = this.value;" style="background: #020b1e; border: 1px solid rgba(0, 191, 255, 0.3); padding: 5px 10px; border-radius: 6px; color: white; font-weight: bold; outline: none;">
+              <option value="01019382904">01019382904</option>
+              <option value="01019463829">01019463829</option>
+            </select>
+          </div>
+          <div style="display: flex; justify-content: space-between; background: #020b1e; padding: 12px; border-radius: 6px;"><span style="color: #a3aed0; font-size: 14px;">رقم المحفظة المستلمة:</span><span style="font-weight: bold; color: #ffcc00;" id="cashNumberVal">01019382904</span></div>
+        </div>
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; color: #cbd5e1;">الرقم الذي قمت بالتحويل منه (11 رقم):</label>
+        <input type="tel" id="cashSenderNumber" placeholder="اكتب الـ 11 رقم هنا" maxlength="11" style="background: #020b1e; border: 1px solid rgba(0, 191, 255, 0.2); width: 100%; padding: 10px; border-radius: 8px; color: white; margin-bottom: 15px; text-align: center; font-weight: bold;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; color: #cbd5e1;">ارفق صورة تأكيد التحويل:</label>
+        <input type="file" id="cashScreenshot" accept="image/*" style="background: #020b1e; border: 1px dashed rgba(255,255,255,0.2); width: 100%; padding: 10px; border-radius: 8px; color: white; cursor: pointer;">
+      </div>
+    </div>
+    <div id="paymentContentFawry" class="payment-method-content" style="display: none;">
+      <div style="background: rgba(0, 191, 255, 0.05); border: 1px solid rgba(0, 191, 255, 0.2); padding: 20px; border-radius: 12px; text-align: right;">
+        <p style="font-weight: bold; margin-bottom: 15px; color: #ffffff;"><i class="fas fa-info-circle" style="color: #00bfff;"></i> الدفع من خلال فوري:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+          <div style="display: flex; justify-content: space-between; background: #020b1e; padding: 15px; border-radius: 8px;"><span style="color: #a3aed0; font-size: 14px;">رقم فوري المستلم:</span><span style="font-weight: bold; color: #ffcc00; font-size: 22px;" id="fawryCodeVal">01019382904</span></div>
+        </div>
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; color: #cbd5e1;">الرقم الذي قمت بالتحويل منه (11 رقم):</label>
+        <input type="tel" id="fawrySenderNumber" placeholder="اكتب الـ 11 رقم هنا" maxlength="11" style="background: #020b1e; border: 1px solid rgba(0, 191, 255, 0.2); width: 100%; padding: 10px; border-radius: 8px; color: white; margin-bottom: 15px; text-align: center; font-weight: bold;" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; color: #cbd5e1;">ارفق صورة تأكيد الدفع:</label>
+        <input type="file" id="fawryScreenshot" accept="image/*" style="background: #020b1e; border: 1px dashed rgba(255,255,255,0.2); width: 100%; padding: 10px; border-radius: 8px; color: white; cursor: pointer;">
+      </div>
+    </div>
+    <div style="margin-top: 25px; display: flex; gap: 15px;">
+      <button class="btn primary" id="confirmPaymentGatewaySubmissionBtn" style="width: 100%; font-weight: bold; font-size: 16px;"><i class="fas fa-check-circle"></i> تم التحويل، إرسال لإتمام الشحن الآن 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 🎯 مودالات إضافية 🎯 -->
+<!-- ========================================== -->
+
+<!-- مودال بدء التعلم -->
+<div id="startLearningModal" class="modal-overlay">
+  <div class="modal-box search-popup-box">
+    <span class="close-modal">&times;</span>
+    <h2 class="search-popup-title" style="text-align: center;">اختر المرحلة الدراسية للبدء:</h2>
+    <div class="cards" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+      <div class="card select-grade-btn" data-grade="الصف الأول الثانوي"><i class="fas fa-user-graduate"></i><h3>طالب الصف الأول الثانوي</h3></div>
+      <div class="card select-grade-btn" data-grade="الصف الثاني البكالوري"><i class="fas fa-award"></i><h3>طالب الصف الثاني البكالوري</h3></div>
+    </div>
+  </div>
+</div>
+
+<!-- مودال الاختبار التفاعلي -->
+<div id="interactiveQuizModal" class="modal-overlay">
+  <div class="modal-box" style="max-width: 500px; padding: 30px; text-align: right;">
+    <span class="close-modal" id="closeInteractiveQuizBtn">&times;</span>
+    <h2 class="login-title" style="color: #00bfff;"><i class="fas fa-laptop-code"></i> اختبار تقييمي تفاعلي 📝</h2>
+    <div style="background: rgba(0, 191, 255, 0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(0, 191, 255, 0.2); margin-bottom: 20px;">
+      <strong style="color: #ffcc00; font-size: 16px; display: block; margin-bottom: 10px;">سؤال: ما هي نتيجة الكود البرمجي التالي؟</strong>
+      <pre style="background: #020b1e; padding: 10px; border-radius: 6px; font-family: monospace; direction: ltr; text-align: left; color: #10b981; overflow-x: auto;">
+let x = 10;
+let y = 5;
+console.log(x % y);
+      </pre>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px;">
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="radio" name="quiz_ans" value="1"> 2</label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="radio" name="quiz_ans" value="2"> 50</label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="radio" name="quiz_ans" value="3"> 15</label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;"><input type="radio" name="quiz_ans" value="4"> 0 (باقي القسمة يساوي صفر)</label>
+    </div>
+    <button class="btn primary" id="submitInteractiveQuizBtn" style="width: 100%;"><i class="fas fa-paper-plane"></i> إرسال الإجابة وحساب النتيجة</button>
+  </div>
+</div>
+
+<!-- مودال خيارات التواصل -->
+<div id="contactActionsModal" class="modal-overlay">
+  <div class="modal-box contact-actions-box">
+    <span class="close-modal">&times;</span>
+    <h2 class="contact-actions-title" id="actionModalNumber">خيارات التواصل للرقم: </h2>
+    <div class="actions-list">
+      <button class="action-item action-copy" id="copyPhoneBtn"><i class="fas fa-copy"></i> نسخ الرقم</button>
+      <a href="#" target="_blank" class="action-item action-whatsapp" id="whatsappPhoneLink"><i class="fab fa-whatsapp"></i> تواصل عبر الواتساب</a>
+      <a href="#" target="_blank" class="action-item action-telegram" id="telegramPhoneLink"><i class="fab fa-telegram-plane"></i> تواصل عبر تليجرام</a>
+    </div>
+  </div>
+</div>
+
+<!-- مودال البحث -->
+<div id="searchModal" class="modal-overlay">
+  <div class="modal-box search-popup-box">
+    <span class="close-modal">&times;</span>
+    <h2 class="search-popup-title">ابحث في كورسات الموقع ..</h2>
+    <div class="search-input-container">
+      <input type="text" id="searchInputField" placeholder="اكتب كلمة البحث">
+      <i class="fas fa-search"></i>
+    </div>
+    <button id="executeSearchBtn" class="search-popup-btn">بحث</button>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 🔐 مودالات تسجيل الدخول وإنشاء الحساب 🔐 -->
+<!-- ========================================== -->
+
+<!-- مودال تسجيل الدخول -->
+<div id="loginModal" class="modal-overlay">
+  <div class="modal-box">
+    <span class="close-modal">&times;</span>
+    <h2 class="login-title">تسجيل الدخول :</h2>
+    <p class="login-desc">ادخل على حسابك بإدخال رقم الهاتف و كلمة المرور</p>
+    <p class="signup-text">لا يوجد لديك حساب؟ <a href="#" class="signup-link" id="toSignupFromLogin">أنشئ حسابك الآن !</a></p>
+    <form id="loginForm" class="login-form">
+      <div class="input-field-group"><input type="tel" id="loginPhoneInput" placeholder="رقم الهاتف" required oninput="this.value = this.value.replace(/[^0-9]/g, '')"><i class="fas fa-phone-alt field-icon"></i></div>
+      <div class="input-field-group"><input type="password" id="loginPasswordInput" placeholder="كلمة السر" required><i class="fas fa-lock field-icon"></i></div>
+      <button type="submit" class="modal-submit-btn">تسجيل الدخول</button>
+    </form>
+  </div>
+</div>
+
+<!-- مودال إنشاء حساب -->
+<div id="signupModal" class="modal-overlay">
+  <div class="modal-box signup-box">
+    <span class="close-modal">&times;</span>
+    <h2 class="login-title"><i class="fas fa-plus-square"></i> طلب إنشاء حساب :</h2>
+    <p class="login-desc">ادخل بياناتك بشكل صحيح وسيتم تفعيل حسابك تلقائياً</p>
+    <p class="signup-text">يوجد لديك حساب بالفعل؟ <a href="#" class="signup-link" id="toLogin">ادخل إلى حسابك الآن !</a></p>
+    <form class="login-form" id="signupForm">
+      <div class="input-row">
+        <div class="input-field-group"><input type="text" id="signupFirstName" placeholder="الاسم الأول" required oninput="this.value = this.value.replace(/[0-9]/g, '')"><i class="fas fa-user field-icon"></i></div>
+        <div class="input-field-group"><input type="text" id="signupSecondName" placeholder="الاسم الثاني" required oninput="this.value = this.value.replace(/[0-9]/g, '')"><i class="fas fa-user field-icon"></i></div>
+      </div>
+      <div class="input-row">
+        <div class="input-field-group"><input type="text" id="signupThirdName" placeholder="الاسم الثالث" required oninput="this.value = this.value.replace(/[0-9]/g, '')"><i class="fas fa-user field-icon"></i></div>
+        <div class="input-field-group"><input type="text" id="signupLastName" placeholder="الاسم الأخير" required oninput="this.value = this.value.replace(/[0-9]/g, '')"><i class="fas fa-user field-icon"></i></div>
+      </div>
+      <div class="input-field-group"><input type="tel" id="signupPhone" placeholder="رقم الهاتف" required oninput="this.value = this.value.replace(/[^0-9]/g, '')"><i class="fas fa-phone-alt field-icon"></i></div>
+      <div class="input-row">
+        <div class="input-field-group"><input type="tel" id="signupFatherPhone" placeholder="رقم هاتف الأب" required oninput="this.value = this.value.replace(/[^0-9]/g, '')"><i class="fas fa-phone-alt field-icon"></i></div>
+        <div class="input-field-group"><input type="tel" id="signupMotherPhone" placeholder="رقم هاتف الأم (اختياري)" oninput="this.value = this.value.replace(/[^0-9]/g, '')"><i class="fas fa-phone-alt field-icon"></i></div>
+      </div>
+      <div class="input-row">
+        <div class="input-field-group"><input type="text" id="signupSchool" placeholder="اسم المدرسة" required><i class="fas fa-school field-icon"></i></div>
+        <div class="input-field-group">
+          <select id="signupGovernorate" required>
+            <option value="" disabled selected>اختر المحافظة</option>
+            <option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option>
+            <option value="الدقهلية">الدقهلية</option><option value="البحر الأحمر">البحر الأحمر</option><option value="البحيرة">البحيرة</option>
+            <option value="الفيوم">الفيوم</option><option value="الغربية">الغربية</option><option value="الإسماعيلية">الإسماعيلية</option>
+            <option value="المنوفية">المنوفية</option><option value="المنيا">المنيا</option><option value="القليوبية">القليوبية</option>
+            <option value="الوادي الجديد">الوادي الجديد</option><option value="السويس">السويس</option><option value="الشرقية">الشرقية</option>
+            <option value="أسوان">أسوان</option><option value="أسيوط">أسيوط</option><option value="بني سويف">بني سويف</option>
+            <option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="جنوب سيناء">جنوب سيناء</option>
+            <option value="كفر الشيخ">كفر الشيخ</option><option value="مطروح">مطروح</option><option value="الأقصر">الأقصر</option>
+            <option value="قنا">قنا</option><option value="شمال سيناء">شمال سيناء</option><option value="سوهاج">سوهاج</option>
+          </select>
+          <i class="fas fa-map-marker-alt field-icon"></i>
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-field-group">
+          <select id="signupGender" required>
+            <option value="" disabled selected>اختر النوع</option>
+            <option value="ذكر">ذكر</option><option value="أنثى">أنثى</option>
+          </select>
+          <i class="fas fa-venus-mars field-icon"></i>
+        </div>
+        <div class="input-field-group">
+          <select id="signupGrade" required>
+            <option value="" disabled selected>اختر الصف الدراسي</option>
+            <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+            <option value="الصف الثاني البكالوري">الصف الثاني البكالوري</option>
+          </select>
+          <i class="fas fa-graduation-cap field-icon"></i>
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-field-group"><input type="password" id="signupPassword" placeholder="كلمة السر الجديدة" required><i class="fas fa-lock field-icon"></i></div>
+        <div class="input-field-group"><input type="password" id="signupConfirmPassword" placeholder="تأكيد كلمة السر" required><i class="fas fa-check-double field-icon"></i></div>
+      </div>
+      <button type="submit" class="modal-submit-btn">إرسال الطلب</button>
+    </form>
+  </div>
+</div>
+
+<!-- مودال تأكيد إنشاء الحساب -->
+<div id="signupConfirmModal" class="modal-overlay">
+  <div class="modal-box" style="text-align: center; max-width: 450px; padding: 30px;">
+    <h3 style="color: #ffcc00;"><i class="fas fa-exclamation-triangle"></i> تأكيد البيانات المدخلة</h3>
+    <p style="margin-bottom: 25px; font-weight: bold; color: white; line-height: 1.6;">هل متأكد من بياناتك المدخله؟ لو يوجد اى خطأ سيتم حظر حسابك من المنصه تأكد من بيانات المدخله.</p>
+    <div style="display: flex; gap: 15px; justify-content: center;">
+      <button class="btn primary" id="btnCancelSignupConfirm" style="background: #4b5563; padding: 10px 20px;">تعديل</button>
+      <button class="btn primary" id="btnProceedSignupConfirm" style="background: #00aeef; padding: 10px 20px;">إرسال طلب</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 🛒 مودال تأكيد شراء الكورس المطور 🛒 -->
+<!-- ========================================== -->
+<div id="coursePurchaseConfirmModal" class="modal-overlay">
+  <div class="modal-box" style="text-align: center; max-width: 550px; padding: 35px; border: 2px solid rgba(255, 204, 0, 0.3); background: rgba(11, 15, 25, 0.98);">
+    <span class="close-modal" id="closePurchaseModalBtn">&times;</span>
+    
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 15px;">
+      <i class="fas fa-shopping-cart" style="color: #ffd700; font-size: 28px;"></i>
+      <h3 style="color: #ffd700; font-size: 22px; font-weight: 900; margin: 0;">تأكيد الاشتراك والدفع</h3>
+    </div>
+    
+    <div style="background: rgba(0, 191, 255, 0.05); border: 1px solid rgba(0, 191, 255, 0.15); border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+      <p style="color: #cbd5e1; font-size: 15px; margin-bottom: 5px;">📚 الكورس المطلوب:</p>
+      <p style="color: #00bfff; font-size: 20px; font-weight: 800; text-shadow: 0 0 20px rgba(0, 191, 255, 0.2);" id="purchaseCourseTitleText">--</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; background: rgba(2, 11, 30, 0.5); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);">
+      <div style="text-align: center;">
+        <span style="font-size: 12px; color: var(--text-muted); display: block;">💵 سعر الاشتراك</span>
+        <strong style="color: #ffcc00; font-size: 22px;" id="purchaseCoursePriceText">0</strong> <span style="font-size: 14px; color: #ffcc00;">جنية</span>
+      </div>
+      <div style="text-align: center; border-right: 1px solid rgba(255,255,255,0.08);">
+        <span style="font-size: 12px; color: var(--text-muted); display: block;">💰 رصيدك الحالي</span>
+        <strong style="color: #10b981; font-size: 22px;" id="purchaseCurrentWalletText">0</strong> <span style="font-size: 14px; color: #10b981;">جنية</span>
+      </div>
+    </div>
+    
+    <div style="background: rgba(239, 68, 68, 0.06); border: 1.5px dashed #ef4444; padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: right; direction: rtl;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+        <i class="fas fa-exclamation-triangle" style="color: #ef4444; font-size: 18px;"></i>
+        <span style="color: #ef4444; font-size: 15px; font-weight: 800;">تنبيه وتحذير هام جداً:</span>
+      </div>
+      <ul style="color: #cbd5e1; font-size: 13px; margin-right: 20px; line-height: 1.8; list-style: none; padding: 0;">
+        <li style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+          <i class="fas fa-circle" style="color: #00bfff; font-size: 6px;"></i>
+          سيتم خصم قيمة الاشتراك مباشرة وفورياً من <strong style="color: #ffcc00;">رصيد محفظتك الشخصية</strong> بالمنصة.
+        </li>
+        <li style="display: flex; align-items: center; gap: 8px; color: #fca5a5; font-weight: bold;">
+          <i class="fas fa-times-circle" style="color: #ef4444; font-size: 14px;"></i>
+          لا يوجد أي إمكانية لاسترجاع أو استرداد المبلغ المدفوع بعد تأكيد الشراء!
+        </li>
+      </ul>
+    </div>
+    
+    <div style="display: flex; gap: 15px; justify-content: center;">
+      <button class="btn" id="btnCancelPurchaseConfirm" style="background: #4b5563; color: white; padding: 12px 30px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; transition: all 0.3s ease;">
+        <i class="fas fa-times"></i> إلغاء
+      </button>
+      <button class="btn" id="btnProceedPurchaseConfirm" style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 12px 30px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);">
+        <i class="fas fa-wallet"></i> شراء الآن
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 🏆 كارت الترحيب للمستخدم الجديد 🏆 -->
+<!-- ========================================== -->
+<div id="welcomeCardModal" class="modal-overlay">
+  <div class="modal-box welcome-card-box" style="max-width: 600px; padding: 40px; text-align: center; background: linear-gradient(145deg, #0a1a3a, #060d1f); border: 2px solid rgba(0, 191, 255, 0.3);">
+    <span class="close-modal" id="closeWelcomeCardBtn">&times;</span>
+    
+    <div style="width: 100px; height: 100px; margin: 0 auto 20px; background: linear-gradient(135deg, #00bfff, #a855f7); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; box-shadow: 0 0 60px rgba(0, 191, 255, 0.3); animation: float 3s ease-in-out infinite;">
+      🚀
+    </div>
+    
+    <h2 style="color: #ffffff; font-size: 28px; font-weight: 900; margin-bottom: 10px;">
+      أهلاً بك في <span style="color: #00bfff;">منصة أحمد السيبراني</span>
+      <span style="display: inline-block; margin-right: 8px; color: #3b82f6; font-size: 24px;">
+        <i class="fas fa-check-circle"></i>
+      </span>
+    </h2>
+    
+    <p style="color: #a3aed0; font-size: 16px; line-height: 1.8; margin-bottom: 25px;">
+      المنصة الرائدة في تعليم <strong style="color: #00bfff;">البرمجة</strong> و <strong style="color: #a855f7;">الذكاء الاصطناعي</strong> 
+      لطلاب البكالوريا المصرية. 🎓
+    </p>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; text-align: right;">
+      <div style="background: rgba(0, 191, 255, 0.05); border: 1px solid rgba(0, 191, 255, 0.1); border-radius: 12px; padding: 15px; transition: all 0.3s ease;">
+        <div style="color: #ffcc00; font-size: 20px; margin-bottom: 4px;">📚</div>
+        <div style="color: #fff; font-weight: 700; font-size: 14px;">كورسات مميزة</div>
+        <div style="color: #a3aed0; font-size: 12px;">محاضرات تفاعلية</div>
+      </div>
+      <div style="background: rgba(168, 85, 247, 0.05); border: 1px solid rgba(168, 85, 247, 0.1); border-radius: 12px; padding: 15px; transition: all 0.3s ease;">
+        <div style="color: #a855f7; font-size: 20px; margin-bottom: 4px;">🤖</div>
+        <div style="color: #fff; font-weight: 700; font-size: 14px;">مساعد ذكي</div>
+        <div style="color: #a3aed0; font-size: 12px;">Gemini AI مدمج</div>
+      </div>
+      <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.1); border-radius: 12px; padding: 15px; transition: all 0.3s ease;">
+        <div style="color: #10b981; font-size: 20px; margin-bottom: 4px;">💻</div>
+        <div style="color: #fff; font-weight: 700; font-size: 14px;">محرر أكواد</div>
+        <div style="color: #a3aed0; font-size: 12px;">IDE تفاعلي</div>
+      </div>
+      <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.1); border-radius: 12px; padding: 15px; transition: all 0.3s ease;">
+        <div style="color: #ef4444; font-size: 20px; margin-bottom: 4px;">🛡️</div>
+        <div style="color: #fff; font-weight: 700; font-size: 14px;">أمن سيبراني</div>
+        <div style="color: #a3aed0; font-size: 12px;">حماية متقدمة</div>
+      </div>
+    </div>
+    
+    <button class="btn primary" id="startFromWelcomeBtn" style="width: 100%; padding: 14px; font-size: 18px; background: linear-gradient(135deg, #00bfff, #0088cc); box-shadow: 0 4px 30px rgba(0, 191, 255, 0.3);">
+      <i class="fas fa-rocket"></i> ابدأ رحلتك الآن!
+    </button>
+    
+    <p style="color: #a3aed0; font-size: 12px; margin-top: 12px;">
+      ⚡ انضم إلى أكثر من 5,000 طالب يتعلمون البرمجة والذكاء الاصطناعي
+    </p>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 📢 حاوية الإشعارات 📢 -->
+<!-- ========================================== -->
+<div id="customNotification" style="display: none; position: fixed; top: 20px; left: 20px; z-index: 1000000; padding: 15px 25px; border-radius: 8px; font-weight: bold; align-items: center; gap: 10px; box-shadow: 0 8px 40px rgba(0,0,0,0.3); direction: rtl; transition: all 0.3s ease; max-width: 90%;">
+  <i class="fas fa-check-circle"></i>
+  <span id="notificationText"></span>
+</div>
+
+<!-- ========================================== -->
+<!-- 📚 تحميل السكربتات 📚 -->
+<!-- ========================================== -->
+<script src="script.js"></script>
+<!-- 🌐 API Client -->
+<script src="api.js"></script>
+<script>
+    // تحميل البيانات من السيرفر عند بدء التشغيل
+    document.addEventListener('DOMContentLoaded', async function() {
+        await loadAllDataFromServer();
+    });
+</script>
+</body>
+</html>

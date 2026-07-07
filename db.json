@@ -1,0 +1,190 @@
+{
+  "students": [],
+  "courses": {
+    "py_month_1": {
+      "id": "py_month_1",
+      "title": "كورس أساسيات بايثون والمتغيرات",
+      "level": "الصف الأول الثانوي",
+      "price": 150,
+      "description": "البداية الحقيقية لك في عالم البرمجة! سنتعلم أساسيات لغة بايثون، المتغيرات، وأنواع البيانات.",
+      "image": "666.JPEG",
+      "status": "active",
+      "lectures": [
+        { "id": "p1_l1", "title": "مقدمة في البرمجة ولغة بايثون", "videoId": "dQw4w9WgXcQ", "description": "تعريف البرمجة، تاريخ بايثون، وأهمية تعلم البرمجة.", "status": "active" },
+        { "id": "p1_l2", "title": "المتغيرات وأنواع البيانات", "videoId": "dQw4w9WgXcQ", "description": "تعريف المتغيرات، أنواع البيانات.", "status": "active" },
+        { "id": "p1_l3", "title": "الإدخال والإخراج في بايثون", "videoId": "dQw4w9WgXcQ", "description": "استخدام input() و print()", "status": "active" },
+        { "id": "p1_l4", "title": "العوامل في بايثون", "videoId": "dQw4w9WgXcQ", "description": "العوامل الحسابية، المنطقية، والمقارنة.", "status": "active" }
+      ]
+    },
+    "py_month_2": {
+      "id": "py_month_2",
+      "title": "كورس الشروط والتحكم والحلقات التكرارية",
+      "level": "الصف الأول الثانوي",
+      "price": 150,
+      "description": "سنتعلم اتخاذ القرارات في كودك البرمجي باستخدام If-Statements وكتابة حلقات تكرارية ذكية.",
+      "image": "111.png",
+      "status": "active",
+      "lectures": [
+        { "id": "p2_l1", "title": "جمل الشرط if و else", "videoId": "dQw4w9WgXcQ", "description": "اتخاذ القرارات في البرمجة باستخدام if, elif, else.", "status": "active" },
+        { "id": "p2_l2", "title": "حلقات for التكرارية", "videoId": "dQw4w9WgXcQ", "description": "التكرار باستخدام for loop مع range() والقوائم.", "status": "active" },
+        { "id": "p2_l3", "title": "حلقات while التكرارية", "videoId": "dQw4w9WgXcQ", "description": "التكرار باستخدام while loop وكيفية التحكم فيها.", "status": "active" },
+        { "id": "p2_l4", "title": "break و continue", "videoId": "dQw4w9WgXcQ", "description": "التحكم في مسار الحلقات التكرارية.", "status": "active" }
+      ]
+    },
+    "py_month_3": {
+      "id": "py_month_3",
+      "title": "كورس الهياكل والقوائم والدوال البرمجية",
+      "level": "الصف الأول الثانوي",
+      "price": 150,
+      "description": "تنظيم الكود بطريقة احترافية! هياكل البيانات وتصميم دوال قابلة لإعادة الاستخدام.",
+      "image": "888.JPEG",
+      "status": "active",
+      "lectures": [
+        { "id": "p3_l1", "title": "القوائم (Lists) في بايثون", "videoId": "dQw4w9WgXcQ", "description": "إنشاء القوائم، إضافة وحذف العناصر، والوصول إليها.", "status": "active" },
+        { "id": "p3_l2", "title": "القواميس (Dictionaries)", "videoId": "dQw4w9WgXcQ", "description": "إنشاء القواميس، الوصول للقيم، والتعديل عليها.", "status": "active" },
+        { "id": "p3_l3", "title": "الدوال البرمجية (Functions)", "videoId": "dQw4w9WgXcQ", "description": "إنشاء دوال، تمرير المعاملات، وإرجاع القيم.", "status": "active" },
+        { "id": "p3_l4", "title": "المشاريع الصغيرة والتطبيقات", "videoId": "dQw4w9WgXcQ", "description": "تطبيق عملي على كل ما تعلمناه.", "status": "active" }
+      ]
+    },
+    "py_3_months_pack": {
+      "id": "py_3_months_pack",
+      "title": "باقة الـ 3 شهور معاً - بايثون كاملة",
+      "level": "الصف الأول الثانوي",
+      "price": 300,
+      "description": "باقة متكاملة من كورسات بايثون للصف الأول الثانوي تغطي المنهج كاملاً.",
+      "image": "999.JPEG",
+      "status": "active",
+      "lectures": [
+        { "id": "pack_l1", "title": "مقدمة في البرمجة ولغة بايثون", "videoId": "dQw4w9WgXcQ", "description": "تعريف البرمجة وتاريخ بايثون.", "status": "active" },
+        { "id": "pack_l2", "title": "المتغيرات وأنواع البيانات", "videoId": "dQw4w9WgXcQ", "description": "كل ما تحتاج معرفته عن المتغيرات.", "status": "active" },
+        { "id": "pack_l3", "title": "جمل الشرط if و else", "videoId": "dQw4w9WgXcQ", "description": "اتخاذ القرارات في الكود.", "status": "active" },
+        { "id": "pack_l4", "title": "حلقات for و while", "videoId": "dQw4w9WgXcQ", "description": "التكرار والحلقات بأنواعها.", "status": "active" },
+        { "id": "pack_l5", "title": "القوائم والقواميس", "videoId": "dQw4w9WgXcQ", "description": "هياكل البيانات في بايثون.", "status": "active" },
+        { "id": "pack_l6", "title": "الدوال البرمجية", "videoId": "dQw4w9WgXcQ", "description": "تصميم دوال قابلة لإعادة الاستخدام.", "status": "active" }
+      ]
+    },
+    "py_exam_free": {
+      "id": "py_exam_free",
+      "title": "المراجعة النهائية لـ 1ث",
+      "level": "الصف الأول الثانوي",
+      "price": 0,
+      "description": "جلسات مراجعة مكثفة مجانية ليلة الامتحان.",
+      "image": "111.png",
+      "status": "active",
+      "lectures": [
+        { "id": "free_l1", "title": "مراجعة شاملة على بايثون", "videoId": "dQw4w9WgXcQ", "description": "مراجعة كل مفاهيم بايثون في جلسة واحدة.", "status": "active" },
+        { "id": "free_l2", "title": "حل نماذج الامتحانات", "videoId": "dQw4w9WgXcQ", "description": "حل نماذج رسمية وتوقع الأسئلة.", "status": "active" }
+      ]
+    },
+    "ai_month_1": {
+      "id": "ai_month_1",
+      "title": "كورس مبادئ الذكاء الاصطناعي والتعلم الآلي",
+      "level": "الصف الثاني البكالوري",
+      "price": 150,
+      "description": "افهم الأساس النظري والعملي لعلم الذكاء الاصطناعي.",
+      "image": "222.JPEG",
+      "status": "active",
+      "lectures": [
+        { "id": "ai1_l1", "title": "مقدمة في الذكاء الاصطناعي", "videoId": "dQw4w9WgXcQ", "description": "تعريف الذكاء الاصطناعي وتاريخه.", "status": "active" },
+        { "id": "ai1_l2", "title": "التعلم الآلي وأنواعه", "videoId": "dQw4w9WgXcQ", "description": "التعلم تحت الإشراف، بدون إشراف، والتعزيزي.", "status": "active" },
+        { "id": "ai1_l3", "title": "البيانات وأهميتها في التعلم الآلي", "videoId": "dQw4w9WgXcQ", "description": "جمع البيانات وتنظيفها وتجهيزها.", "status": "active" }
+      ]
+    },
+    "ai_month_2": {
+      "id": "ai_month_2",
+      "title": "كورس الشبكات العصبية والتعرف على الأنماط",
+      "level": "الصف الثاني البكالوري",
+      "price": 150,
+      "description": "الغوص في أعماق الشبكات العصبية الاصطناعية.",
+      "image": "333.JPEG",
+      "status": "active",
+      "lectures": [
+        { "id": "ai2_l1", "title": "مقدمة في الشبكات العصبية", "videoId": "dQw4w9WgXcQ", "description": "تعريف الشبكات العصبية وتركيبها.", "status": "active" },
+        { "id": "ai2_l2", "title": "طبقات الشبكة العصبية", "videoId": "dQw4w9WgXcQ", "description": "طبقات المدخلات، المخفية، والمخرجات.", "status": "active" },
+        { "id": "ai2_l3", "title": "التدريب والانتشار العكسي", "videoId": "dQw4w9WgXcQ", "description": "كيف تتعلم الشبكات العصبية.", "status": "active" }
+      ]
+    },
+    "ai_month_3": {
+      "id": "ai_month_3",
+      "title": "كورس الأنظمة الخبيرة ومعالجة اللغات الطبيعية",
+      "level": "الصف الثاني البكالوري",
+      "price": 150,
+      "description": "فهم اللغات الطبيعية وبناء أنظمة خبيرة.",
+      "image": "444.JPEG",
+      "status": "active",
+      "lectures": [
+        { "id": "ai3_l1", "title": "مقدمة في معالجة اللغات الطبيعية (NLP)", "videoId": "dQw4w9WgXcQ", "description": "تعريف NLP واستخداماتها.", "status": "active" },
+        { "id": "ai3_l2", "title": "الأنظمة الخبيرة", "videoId": "dQw4w9WgXcQ", "description": "بناء أنظمة خبيرة قادرة على اتخاذ القرارات.", "status": "active" },
+        { "id": "ai3_l3", "title": "تطبيقات الذكاء الاصطناعي", "videoId": "dQw4w9WgXcQ", "description": "تطبيقات عملية للذكاء الاصطناعي.", "status": "active" }
+      ]
+    },
+    "ai_3_months_pack": {
+      "id": "ai_3_months_pack",
+      "title": "الباقة البلاتينية للـ 3 شهور معاً - الذكاء الاصطناعي",
+      "level": "الصف الثاني البكالوري",
+      "price": 300,
+      "description": "باقة متكاملة من كورسات الذكاء الاصطناعي للصف الثاني البكالوري.",
+      "image": "555.JPEG",
+      "status": "active",
+      "lectures": [
+        { "id": "aipack_l1", "title": "مقدمة في الذكاء الاصطناعي", "videoId": "dQw4w9WgXcQ", "description": "تعريف الذكاء الاصطناعي وتاريخه.", "status": "active" },
+        { "id": "aipack_l2", "title": "التعلم الآلي أساسيات", "videoId": "dQw4w9WgXcQ", "description": "أنواع التعلم الآلي.", "status": "active" },
+        { "id": "aipack_l3", "title": "الشبكات العصبية مقدمة", "videoId": "dQw4w9WgXcQ", "description": "تركيب الشبكات العصبية.", "status": "active" },
+        { "id": "aipack_l4", "title": "معالجة اللغات الطبيعية", "videoId": "dQw4w9WgXcQ", "description": "NLP والأنظمة الخبيرة.", "status": "active" }
+      ]
+    },
+    "ai_exam_free": {
+      "id": "ai_exam_free",
+      "title": "المراجعة النهائية للبكالوريا",
+      "level": "الصف الثاني البكالوري",
+      "price": 0,
+      "description": "مراجعة شاملة للبكالوريا المصرية.",
+      "image": "111.png",
+      "status": "active",
+      "lectures": [
+        { "id": "aifree_l1", "title": "مراجعة شاملة للذكاء الاصطناعي", "videoId": "dQw4w9WgXcQ", "description": "كل ما تحتاجه للامتحان.", "status": "active" },
+        { "id": "aifree_l2", "title": "حل نماذج البكالوريا", "videoId": "dQw4w9WgXcQ", "description": "حل نماذج رسمية.", "status": "active" }
+      ]
+    }
+  },
+  "forum_posts": [
+    {
+      "id": 1,
+      "author": "فاطمة حامد إبراهيم مطر",
+      "authorPhone": "01000000001",
+      "content": "عايزة اعرف الفرق الجوهري بين Tuple و List في بايثون يا مبرمجين؟",
+      "grade": "الصف الأول الثانوي",
+      "image": null,
+      "comments": [
+        { "author": "أحمد محمود فرج", "text": "الـ List تقدر تعدل عليها بعد ما تعملها (Mutable) لكن الـ Tuple مستحيل تغير قيمها بعد الإنشاء (Immutable) وتكون أسرع في التنفيذ." },
+        { "author": "شريف الهواري", "text": "صحيح، الـ Tuple بتستخدم للأمان عشان قيمها متتغيرش بالغلط في الكود." }
+      ],
+      "createdAt": "2026-06-18T12:00:00.000Z",
+      "updatedAt": null
+    },
+    {
+      "id": 2,
+      "author": "سيف الدين مصطفى",
+      "authorPhone": "01000000002",
+      "content": "يا شباب حد يقدر يشرحلي ببساطة فكرة شبكات الأعصاب الاصطناعية (Neural Networks) وكيف بتتعلم من البيانات؟",
+      "grade": "الصف الثاني البكالوري",
+      "image": null,
+      "comments": [
+        { "author": "منة الله رأفت", "text": "ببساطة هي بتحاكي خلايا المخ البشري، بتستقبل مدخلات وتعديها على طبقات مخفية وتعدل الأوزان (Weights) لحد ما تطلع نتيجة صحيحة!" }
+      ],
+      "createdAt": "2026-06-18T11:00:00.000Z",
+      "updatedAt": null
+    }
+  ],
+  "exemptions": [],
+  "payments": [],
+  "ratings": [
+    { "student": "محمد شريف عبد الحميد", "phone": "01012345678", "rating": 5, "date": "2026-06-17T12:00:00.000Z" },
+    { "student": "فاطمة حامد إبراهيم مطر", "phone": "01087654321", "rating": 4, "date": "2026-06-16T12:00:00.000Z" },
+    { "student": "أحمد محمود فرج", "phone": "01011112222", "rating": 5, "date": "2026-06-15T12:00:00.000Z" }
+  ],
+  "admin": {
+    "username": "admin",
+    "password": "admin123"
+  }
+}

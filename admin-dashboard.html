@@ -1,0 +1,3487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية المتقدمة - أحمد السيبراني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================ */
+        /* 🎨 ملف الـ CSS الكامل للوحة التحكم الإدارية المتقدمة 🎨 */
+        /* ============================================================ */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        :root {
+            --primary: #00bfff;
+            --primary-dark: #0088cc;
+            --primary-glow: rgba(0, 191, 255, 0.3);
+            --bg-dark: #020b1e;
+            --bg-card: #09152e;
+            --bg-card-hover: #0f2145;
+            --text-light: #ffffff;
+            --text-muted: #a3aed0;
+            --border-glow: rgba(0, 191, 255, 0.15);
+            --shadow-glow: 0 8px 40px rgba(0, 0, 0, 0.4);
+            --gradient-primary: linear-gradient(135deg, #00bfff, #0088cc);
+            --gradient-purple: linear-gradient(135deg, #a855f7, #6d28d9);
+            --gradient-green: linear-gradient(135deg, #10b981, #059669);
+            --gradient-pink: linear-gradient(135deg, #ec4899, #db2777);
+            --gradient-orange: linear-gradient(135deg, #f59e0b, #d97706);
+            --gradient-red: linear-gradient(135deg, #ef4444, #dc2626);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .admin-wrapper {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ============================================================ */
+        /* 🔷 الشريط الجانبي */
+        /* ============================================================ */
+
+        .admin-sidebar {
+            background: rgba(9, 21, 46, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(0, 191, 255, 0.06);
+            padding: 20px 15px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .admin-sidebar::-webkit-scrollbar { width: 4px; }
+        .admin-sidebar::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .sidebar-brand {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand .brand-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 28px;
+            font-weight: 900;
+            border: 3px solid rgba(0, 191, 255, 0.3);
+            box-shadow: 0 0 40px rgba(0, 191, 255, 0.2);
+        }
+
+        .sidebar-brand h1 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-light);
+        }
+        .sidebar-brand h1 span { color: var(--primary); }
+        .sidebar-brand .brand-sub { font-size: 11px; color: var(--text-muted); }
+        .sidebar-brand .brand-status {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sidebar-menu .menu-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 12px 5px;
+            font-weight: 700;
+            opacity: 0.4;
+        }
+
+        .sidebar-menu .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: right;
+            position: relative;
+        }
+
+        .sidebar-menu .menu-item::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) scaleY(0);
+            width: 3px;
+            height: 60%;
+            background: var(--gradient-primary);
+            border-radius: 0 4px 4px 0;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu .menu-item:hover::before,
+        .sidebar-menu .menu-item.active::before {
+            transform: translateY(-50%) scaleY(1);
+        }
+
+        .sidebar-menu .menu-item:hover,
+        .sidebar-menu .menu-item.active {
+            background: rgba(0, 191, 255, 0.06);
+            color: var(--text-light);
+        }
+
+        .sidebar-menu .menu-item i {
+            font-size: 16px;
+            width: 22px;
+            text-align: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu .menu-item:hover i,
+        .sidebar-menu .menu-item.active i {
+            color: var(--primary);
+        }
+
+        .sidebar-menu .menu-item .badge {
+            margin-right: auto;
+            background: var(--gradient-pink);
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-menu .menu-item .badge.green { background: var(--gradient-green); }
+        .sidebar-menu .menu-item .badge.orange { background: var(--gradient-orange); }
+        .sidebar-menu .menu-item .badge.purple { background: var(--gradient-purple); }
+        .sidebar-menu .menu-item .badge.gold { background: var(--gradient-orange); }
+        .sidebar-menu .menu-item .badge.red { background: var(--gradient-red); }
+
+        .sidebar-menu .menu-item.logout-item {
+            margin-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 15px;
+            color: #ef4444;
+        }
+
+        .sidebar-menu .menu-item.logout-item i { color: #ef4444; }
+        .sidebar-menu .menu-item.logout-item:hover {
+            background: rgba(239, 68, 68, 0.08);
+            color: #ef4444;
+        }
+
+        /* ============================================================ */
+        /* 📊 المحتوى الرئيسي */
+        /* ============================================================ */
+
+        .admin-content {
+            padding: 20px 30px;
+            overflow-y: auto;
+            min-height: 100vh;
+        }
+
+        .admin-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 191, 255, 0.05);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-topbar .page-title h2 {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text-light);
+        }
+
+        .admin-topbar .page-title h2 i {
+            color: var(--primary);
+            margin-left: 8px;
+        }
+
+        .admin-topbar .page-title p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .admin-topbar .topbar-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .admin-topbar .topbar-actions .datetime {
+            background: var(--bg-card);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            border: 1px solid rgba(0, 191, 255, 0.05);
+        }
+
+        .admin-topbar .topbar-actions .btn-refresh {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 191, 255, 0.1);
+            color: var(--text-light);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .admin-topbar .topbar-actions .btn-refresh:hover {
+            border-color: var(--primary);
+            background: rgba(0, 191, 255, 0.05);
+        }
+
+        .admin-topbar .topbar-actions .btn-sync {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .admin-topbar .topbar-actions .btn-sync:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        /* ============================================================ */
+        /* 📈 بطاقات الإحصائيات */
+        /* ============================================================ */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 20px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 191, 255, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 191, 255, 0.15);
+        }
+
+        .stat-card .stat-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .stat-icon.blue { background: rgba(0, 191, 255, 0.12); color: var(--primary); }
+        .stat-card .stat-icon.green { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+        .stat-card .stat-icon.purple { background: rgba(168, 85, 247, 0.12); color: #a855f7; }
+        .stat-card .stat-icon.pink { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
+        .stat-card .stat-icon.orange { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+        .stat-card .stat-icon.red { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+        .stat-card .stat-icon.gold { background: rgba(255, 204, 0, 0.12); color: #ffcc00; }
+
+        .stat-card .stat-number {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--text-light);
+            line-height: 1.2;
+        }
+
+        .stat-card .stat-number .currency {
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* ============================================================ */
+        /* 📋 الجداول */
+        /* ============================================================ */
+
+        .table-section {
+            background: var(--bg-card);
+            border-radius: 14px;
+            border: 1px solid rgba(0, 191, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            transition: var(--transition);
+        }
+
+        .table-section:hover {
+            border-color: rgba(0, 191, 255, 0.1);
+        }
+
+        .table-section .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .table-section .table-header .title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-section .table-header .title i { color: var(--primary); }
+
+        .table-section .table-header .table-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .table-section .table-header .table-actions input,
+        .table-section .table-header .table-actions select {
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 6px;
+            padding: 6px 12px;
+            color: var(--text-light);
+            font-size: 12px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .table-section .table-header .table-actions input:focus,
+        .table-section .table-header .table-actions select:focus {
+            border-color: var(--primary);
+        }
+
+        .table-section .table-header .table-actions input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-sm.primary { background: var(--gradient-primary); color: white; }
+        .btn-sm.primary:hover { transform: scale(1.04); box-shadow: 0 4px 20px var(--primary-glow); }
+        .btn-sm.green { background: var(--gradient-green); color: white; }
+        .btn-sm.green:hover { transform: scale(1.04); }
+        .btn-sm.orange { background: var(--gradient-orange); color: white; }
+        .btn-sm.orange:hover { transform: scale(1.04); }
+        .btn-sm.red { background: var(--gradient-red); color: white; }
+        .btn-sm.red:hover { transform: scale(1.04); }
+        .btn-sm.purple { background: var(--gradient-purple); color: white; }
+        .btn-sm.purple:hover { transform: scale(1.04); }
+        .btn-sm.outline { background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted); }
+        .btn-sm.outline:hover { border-color: var(--primary); color: var(--primary); }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .admin-table th {
+            padding: 10px 12px;
+            border-bottom: 2px solid rgba(0, 191, 255, 0.06);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .admin-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .admin-table tr:hover td {
+            background: rgba(0, 191, 255, 0.02);
+        }
+
+        .admin-table .status-badge {
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .admin-table .status-badge.active { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+        .admin-table .status-badge.pending { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+        .admin-table .status-badge.inactive { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+        .admin-table .status-badge.approved { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+        .admin-table .status-badge.rejected { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
+        .admin-table .status-badge.waiting { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+
+        .admin-table .action-btns {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .admin-table .action-btns button {
+            padding: 4px 10px;
+            border-radius: 5px;
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .admin-table .action-btns .view-btn { background: rgba(0, 191, 255, 0.1); color: var(--primary); }
+        .admin-table .action-btns .view-btn:hover { background: rgba(0, 191, 255, 0.2); }
+        .admin-table .action-btns .edit-btn { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .admin-table .action-btns .edit-btn:hover { background: rgba(245, 158, 11, 0.2); }
+        .admin-table .action-btns .delete-btn { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .admin-table .action-btns .delete-btn:hover { background: rgba(239, 68, 68, 0.2); }
+        .admin-table .action-btns .approve-btn { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .admin-table .action-btns .approve-btn:hover { background: rgba(16, 185, 129, 0.2); }
+        .admin-table .action-btns .reject-btn { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .admin-table .action-btns .reject-btn:hover { background: rgba(239, 68, 68, 0.2); }
+        .admin-table .action-btns .publish-btn { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .admin-table .action-btns .publish-btn:hover { background: rgba(16, 185, 129, 0.2); }
+        .admin-table .action-btns .unpublish-btn { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .admin-table .action-btns .unpublish-btn:hover { background: rgba(245, 158, 11, 0.2); }
+
+        .admin-table .avatar-cell {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 12px;
+            color: white;
+        }
+
+        .admin-table .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-table .user-cell .user-info .name {
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .admin-table .user-cell .user-info .phone {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .no-data {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 25px 0;
+            font-size: 14px;
+        }
+
+        /* ============================================================ */
+        /* ⭐ تقييمات النجوم */
+        /* ============================================================ */
+
+        .stars-display {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            direction: ltr;
+        }
+
+        .stars-display .star {
+            color: #ffcc00;
+            font-size: 16px;
+        }
+
+        .stars-display .star.empty {
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .stars-display .rating-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-right: 8px;
+        }
+
+        /* ============================================================ */
+        /* 🖼️ عرض الصور */
+        /* ============================================================ */
+
+        .image-preview {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 191, 255, 0.1);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .image-preview:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .image-preview-large {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 191, 255, 0.2);
+        }
+
+        /* ============================================================ */
+        /* 📱 النوافذ المنبثقة (مودالات) */
+        /* ============================================================ */
+
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 999999;
+            justify-content: center;
+            align-items: center;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .admin-modal .modal-content {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 191, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 750px;
+            width: 94%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .admin-modal .modal-content::-webkit-scrollbar { width: 4px; }
+        .admin-modal .modal-content::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .admin-modal .modal-content .modal-close {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .admin-modal .modal-content .modal-close:hover {
+            color: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .admin-modal .modal-content .modal-title {
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .admin-modal .modal-content .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .admin-modal .modal-content .modal-body .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .admin-modal .modal-content .modal-body .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .admin-modal .modal-content .modal-body .form-group input,
+        .admin-modal .modal-content .modal-body .form-group select,
+        .admin-modal .modal-content .modal-body .form-group textarea {
+            background: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text-light);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .admin-modal .modal-content .modal-body .form-group input:focus,
+        .admin-modal .modal-content .modal-body .form-group select:focus,
+        .admin-modal .modal-content .modal-body .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .admin-modal .modal-content .modal-body .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .admin-modal .modal-content .modal-body .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .admin-modal .modal-content .modal-body .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .admin-modal .modal-content .modal-body .image-container img {
+            max-width: 250px;
+            max-height: 250px;
+            border-radius: 10px;
+            border: 2px solid rgba(0, 191, 255, 0.15);
+        }
+
+        .admin-modal .modal-content .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .admin-modal .modal-content .modal-actions button {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .admin-modal .modal-content .modal-actions button:hover {
+            transform: scale(1.04);
+        }
+
+        .admin-modal .modal-content .modal-actions .btn-submit { background: var(--gradient-primary); color: white; }
+        .admin-modal .modal-content .modal-actions .btn-approve { background: var(--gradient-green); color: white; }
+        .admin-modal .modal-content .modal-actions .btn-reject { background: var(--gradient-red); color: white; }
+        .admin-modal .modal-content .modal-actions .btn-delete { background: var(--gradient-red); color: white; }
+        .admin-modal .modal-content .modal-actions .btn-close { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); }
+        .admin-modal .modal-content .modal-actions .btn-close:hover { background: rgba(255, 255, 255, 0.1); }
+
+        /* ============================================================ */
+        /* 📊 التبويبات */
+        /* ============================================================ */
+
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================ */
+        /* 📱 توافق الأجهزة */
+        /* ============================================================ */
+
+        @media(max-width: 1200px) {
+            .admin-modal .modal-content .modal-body .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 992px) {
+            .admin-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                height: auto;
+                position: relative;
+                padding: 15px;
+                border-left: none;
+                border-bottom: 1px solid rgba(0, 191, 255, 0.05);
+            }
+
+            .sidebar-menu {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 3px;
+            }
+
+            .sidebar-menu .menu-label { display: none; }
+            .sidebar-menu .menu-item { padding: 8px 12px; font-size: 12px; justify-content: center; }
+            .sidebar-menu .menu-item .badge { display: none; }
+            .sidebar-menu .menu-item.logout-item { grid-column: 1 / -1; justify-content: center; }
+
+            .admin-content { padding: 15px; }
+            .admin-topbar { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media(max-width: 768px) {
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stat-card .stat-number { font-size: 22px; }
+            .admin-table { font-size: 11px; }
+            .admin-table th, .admin-table td { padding: 8px 10px; }
+            .admin-modal .modal-content { padding: 20px; max-width: 100%; width: 96%; }
+        }
+
+        @media(max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .admin-topbar .page-title h2 { font-size: 18px; }
+            .table-section .table-header { flex-direction: column; align-items: stretch; }
+            .table-section .table-header .table-actions { flex-direction: column; }
+            .table-section .table-header .table-actions input,
+            .table-section .table-header .table-actions select { width: 100%; }
+            .admin-modal .modal-content .modal-actions { flex-direction: column; }
+            .admin-modal .modal-content .modal-actions button { width: 100%; }
+        }
+
+        .text-muted { color: var(--text-muted); }
+        .text-primary { color: var(--primary); }
+        .text-green { color: #10b981; }
+        .text-pink { color: #ec4899; }
+        .text-purple { color: #a855f7; }
+        .text-orange { color: #f59e0b; }
+        .text-red { color: #ef4444; }
+        .text-gold { color: #ffcc00; }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* ====== إعدادات الموقع ====== */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .settings-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(0, 191, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .settings-card:hover {
+            border-color: rgba(0, 191, 255, 0.15);
+        }
+
+        .settings-card .settings-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-card .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .settings-card .settings-item .label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .settings-card .settings-item .value {
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .settings-card .settings-item .value.green { color: #10b981; }
+        .settings-card .settings-item .value.red { color: #ef4444; }
+        .settings-card .settings-item .value.orange { color: #f59e0b; }
+        .settings-card .settings-item .value.gold { color: #ffcc00; }
+
+        .toggle-switch {
+            width: 40px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-switch.active {
+            background: var(--gradient-primary);
+        }
+
+        .toggle-switch .toggle-dot {
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            transition: var(--transition);
+        }
+
+        .toggle-switch.active .toggle-dot {
+            right: 21px;
+        }
+
+        @media(max-width: 768px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- ============================================================ -->
+        <!-- 🔷 الشريط الجانبي -->
+        <!-- ============================================================ -->
+
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-avatar">أ</div>
+                <h1>أحمد <span>السيبراني</span></h1>
+                <span class="brand-sub">🔐 لوحة التحكم الإدارية</span>
+                <span class="brand-status"><i class="fas fa-circle"></i> متصل</span>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-label">القائمة الرئيسية</div>
+
+                <button class="menu-item active" onclick="switchTab('dashboard')">
+                    <i class="fas fa-chart-pie"></i> نظرة عامة
+                    <span class="badge purple">Live</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('students')">
+                    <i class="fas fa-users"></i> الطلاب
+                    <span class="badge blue" id="studentsBadge">0</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('exemptions')">
+                    <i class="fas fa-hand-holding-heart"></i> الإعفاءات
+                    <span class="badge orange" id="exemptionsBadge">0</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('payments')">
+                    <i class="fas fa-credit-card"></i> مدفوعات
+                    <span class="badge red" id="paymentsBadge">0</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('courses')">
+                    <i class="fas fa-book-open"></i> الكورسات
+                    <span class="badge green" id="coursesBadge">0</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('lectures')">
+                    <i class="fas fa-video"></i> المحاضرات
+                    <span class="badge" id="lecturesBadge">0</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('ratings')">
+                    <i class="fas fa-star"></i> التقييمات
+                    <span class="badge gold" id="ratingsBadge">⭐</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('forum')">
+                    <i class="fas fa-comments"></i> المنتدى
+                    <span class="badge" id="forumBadge">0</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('billing')">
+                    <i class="fas fa-receipt"></i> الفواتير
+                    <span class="badge" id="billingBadge">0</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('wallet')">
+                    <i class="fas fa-wallet"></i> المحافظ
+                    <span class="badge green">💰</span>
+                </button>
+
+                <button class="menu-item" onclick="switchTab('settings')">
+                    <i class="fas fa-cog"></i> إعدادات
+                    <span class="badge purple">⚙️</span>
+                </button>
+
+                <button class="menu-item logout-item" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </nav>
+        </aside>
+
+        <!-- ============================================================ -->
+        <!-- 📊 المحتوى الرئيسي -->
+        <!-- ============================================================ -->
+
+        <main class="admin-content">
+
+            <!-- ====== الشريط العلوي ====== -->
+            <div class="admin-topbar">
+                <div class="page-title">
+                    <h2 id="pageTitle"><i class="fas fa-chart-pie"></i> نظرة عامة</h2>
+                    <p id="pageSubtitle">مرحباً بك في لوحة التحكم الإدارية لمنصة أحمد السيبراني</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="datetime" id="currentDateTime">
+                        <i class="fas fa-calendar-alt"></i> <span id="dateTimeText">جاري التحميل...</span>
+                    </div>
+                    <button class="btn-refresh" onclick="refreshAllData()">
+                        <i class="fas fa-sync-alt"></i> تحديث الكل
+                    </button>
+                    <button class="btn-sync" onclick="syncAllToMainSite()">
+                        <i class="fas fa-sync"></i> مزامنة مع الموقع
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 📈 تبويب نظرة عامة -->
+            <!-- ============================================================ -->
+
+            <div id="tab-dashboard" class="tab-content active">
+                <div class="stats-grid" id="dashboardStats">
+                    <div class="stat-card" onclick="switchTab('students')">
+                        <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                        <div class="stat-number" id="statTotalStudents">0</div>
+                        <div class="stat-label">إجمالي الطلاب</div>
+                    </div>
+                    <div class="stat-card" onclick="switchTab('students')">
+                        <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-number" id="statActiveStudents">0</div>
+                        <div class="stat-label">طلاب نشطون</div>
+                    </div>
+                    <div class="stat-card" onclick="switchTab('exemptions')">
+                        <div class="stat-icon purple"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div class="stat-number" id="statExemptions">0</div>
+                        <div class="stat-label">طلبات الإعفاء</div>
+                    </div>
+                    <div class="stat-card" onclick="switchTab('payments')">
+                        <div class="stat-icon orange"><i class="fas fa-credit-card"></i></div>
+                        <div class="stat-number" id="statPendingPayments">0</div>
+                        <div class="stat-label">مدفوعات معلقة</div>
+                    </div>
+                    <div class="stat-card" onclick="switchTab('billing')">
+                        <div class="stat-icon pink"><i class="fas fa-money-bill-wave"></i></div>
+                        <div class="stat-number" id="statRevenue">0 <span class="currency">جنية</span></div>
+                        <div class="stat-label">إجمالي الإيرادات</div>
+                    </div>
+                    <div class="stat-card" onclick="switchTab('ratings')">
+                        <div class="stat-icon gold"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" id="statAvgRating">0.0</div>
+                        <div class="stat-label">متوسط التقييم</div>
+                    </div>
+                </div>
+
+                <!-- النشاطات الأخيرة -->
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-clock"></i> آخر النشاطات على المنصة</div>
+                    </div>
+                    <div id="recentActivities">
+                        <p class="no-data">جاري تحميل النشاطات...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 👨‍🎓 تبويب الطلاب -->
+            <!-- ============================================================ -->
+
+            <div id="tab-students" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-users"></i> قائمة الطلاب</div>
+                        <div class="table-actions">
+                            <input type="text" id="studentSearchInput" placeholder="🔍 بحث..." onkeyup="filterStudents()">
+                            <button class="btn-sm green" onclick="exportStudentsData()"><i class="fas fa-file-excel"></i> تصدير</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>#</th><th>الطالب</th><th>الهاتف</th><th>الصف</th><th>الرصيد</th><th>الحالة</th><th>إجراءات</th></tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr><td colspan="7" class="no-data">لا يوجد طلاب</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 🙏 تبويب الإعفاءات مع الصور -->
+            <!-- ============================================================ -->
+
+            <div id="tab-exemptions" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-hand-holding-heart"></i> طلبات الإعفاء</div>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>#</th><th>الطالب</th><th>الهاتف</th><th>اسم الوالد</th><th>المستندات</th><th>الحالة</th><th>إجراءات</th></tr>
+                        </thead>
+                        <tbody id="exemptionsTableBody">
+                            <tr><td colspan="7" class="no-data">لا توجد طلبات</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 💳 تبويب المدفوعات مع الصور -->
+            <!-- ============================================================ -->
+
+            <div id="tab-payments" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-credit-card"></i> طلبات الدفع والتحويلات</div>
+                        <div class="table-actions">
+                            <button class="btn-sm primary" onclick="refreshPaymentsList()"><i class="fas fa-sync-alt"></i> تحديث</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>#</th><th>الطالب</th><th>الهاتف</th><th>المبلغ</th><th>طريقة الدفع</th><th>صورة التحويل</th><th>الحالة</th><th>إجراءات</th></tr>
+                        </thead>
+                        <tbody id="paymentsTableBody">
+                            <tr><td colspan="8" class="no-data">لا توجد طلبات دفع</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 📚 تبويب الكورسات -->
+            <!-- ============================================================ -->
+
+            <div id="tab-courses" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-book-open"></i> إدارة الكورسات</div>
+                        <div class="table-actions">
+                            <button class="btn-sm green" onclick="openAddCourseModal()"><i class="fas fa-plus"></i> إضافة كورس</button>
+                            <button class="btn-sm primary" onclick="refreshCoursesList()"><i class="fas fa-sync-alt"></i> تحديث</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>#</th><th>اسم الكورس</th><th>المستوى</th><th>السعر</th><th>المحاضرات</th><th>المشتركين</th><th>الحالة</th><th>إجراءات</th></tr>
+                        </thead>
+                        <tbody id="coursesTableBody">
+                            <tr><td colspan="8" class="no-data">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 🎬 تبويب المحاضرات -->
+            <!-- ============================================================ -->
+
+            <div id="tab-lectures" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-video"></i> إدارة المحاضرات</div>
+                        <div class="table-actions">
+                            <button class="btn-sm green" onclick="openAddLectureModal()"><i class="fas fa-plus"></i> إضافة محاضرة</button>
+                            <button class="btn-sm primary" onclick="refreshLecturesList()"><i class="fas fa-sync-alt"></i> تحديث</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr><th>#</th><th>عنوان المحاضرة</th><th>الكورس</th><th>رابط الفيديو</th><th>الحالة</th><th>إجراءات</th></tr>
+                        </thead>
+                        <tbody id="lecturesTableBody">
+                            <tr><td colspan="6" class="no-data">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- ⭐ تبويب التقييمات -->
+            <!-- ============================================================ -->
+
+            <div id="tab-ratings" class="tab-content">
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));">
+                    <div class="stat-card"><div class="stat-icon gold"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" id="ratingAvgDisplay">0.0</div><div class="stat-label">المتوسط</div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                        <div class="stat-number" id="ratingCountDisplay">0</div><div class="stat-label">عدد المقيمين</div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" id="rating5Count">0</div><div class="stat-label">⭐ 5</div></div>
+                    <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-star-half-alt"></i></div>
+                        <div class="stat-number" id="rating4Count">0</div><div class="stat-label">⭐ 4</div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" id="rating3Count">0</div><div class="stat-label">⭐ 3</div></div>
+                    <div class="stat-card"><div class="stat-icon pink"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" id="rating2Count">0</div><div class="stat-label">⭐ 2</div></div>
+                    <div class="stat-card"><div class="stat-icon red"><i class="fas fa-star"></i></div>
+                        <div class="stat-number" id="rating1Count">0</div><div class="stat-label">⭐ 1</div></div>
+                </div>
+
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-list"></i> تفاصيل التقييمات</div>
+                        <div class="table-actions">
+                            <button class="btn-sm green" onclick="exportRatingsData()"><i class="fas fa-file-excel"></i> تصدير</button>
+                            <button class="btn-sm red" onclick="clearAllRatings()"><i class="fas fa-trash"></i> مسح الكل</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead><tr><th>#</th><th>الطالب</th><th>التقييم</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+                        <tbody id="ratingsTableBody">
+                            <tr><td colspan="5" class="no-data">لا توجد تقييمات</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 💬 تبويب المنتدى مع التحكم في الردود -->
+            <!-- ============================================================ -->
+
+            <div id="tab-forum" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-comments"></i> منتدى الطلبة</div>
+                        <div class="table-actions">
+                            <button class="btn-sm primary" onclick="refreshForumList()"><i class="fas fa-sync-alt"></i> تحديث</button>
+                            <button class="btn-sm green" onclick="exportForumData()"><i class="fas fa-file-excel"></i> تصدير</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead><tr><th>#</th><th>السؤال</th><th>الطالب</th><th>الردود</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+                        <tbody id="forumTableBody">
+                            <tr><td colspan="6" class="no-data">لا توجد مشاركات</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 💳 تبويب الفواتير -->
+            <!-- ============================================================ -->
+
+            <div id="tab-billing" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-receipt"></i> الفواتير والمعاملات</div>
+                        <div class="table-actions">
+                            <button class="btn-sm green" onclick="exportBillingData()"><i class="fas fa-file-excel"></i> تصدير</button>
+                        </div>
+                    </div>
+                    <table class="admin-table">
+                        <thead><tr><th>رقم الفاتورة</th><th>الطالب</th><th>طريقة الدفع</th><th>التاريخ</th><th>الحالة</th><th>المبلغ</th></tr></thead>
+                        <tbody id="billingTableBody">
+                            <tr><td colspan="6" class="no-data">لا توجد فواتير</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- 💰 تبويب المحافظ -->
+            <!-- ============================================================ -->
+
+            <div id="tab-wallet" class="tab-content">
+                <div class="table-section">
+                    <div class="table-header">
+                        <div class="title"><i class="fas fa-wallet"></i> أرصدة الطلاب</div>
+                    </div>
+                    <table class="admin-table">
+                        <thead><tr><th>#</th><th>الطالب</th><th>الهاتف</th><th>الرصيد</th><th>الكورسات</th></tr></thead>
+                        <tbody id="walletTableBody">
+                            <tr><td colspan="5" class="no-data">لا توجد بيانات</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ============================================================ -->
+            <!-- ⚙️ تبويب الإعدادات -->
+            <!-- ============================================================ -->
+
+            <div id="tab-settings" class="tab-content">
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <div class="settings-title"><i class="fas fa-users-cog"></i> إعدادات المستخدمين</div>
+                        <div class="settings-item"><span class="label">عدد الطلاب المسجلين</span><span class="value green" id="settingsTotalStudents">0</span></div>
+                        <div class="settings-item"><span class="label">الطلاب النشطون</span><span class="value green" id="settingsActiveStudents">0</span></div>
+                        <div class="settings-item"><span class="label">طلبات الإعفاء المعلقة</span><span class="value orange" id="settingsPendingExemptions">0</span></div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-title"><i class="fas fa-chart-line"></i> إحصائيات المنصة</div>
+                        <div class="settings-item"><span class="label">إجمالي الإيرادات</span><span class="value green" id="settingsRevenue">0 جنيه</span></div>
+                        <div class="settings-item"><span class="label">إجمالي الكورسات</span><span class="value" id="settingsCourses">0</span></div>
+                        <div class="settings-item"><span class="label">إجمالي المحاضرات</span><span class="value" id="settingsLectures">0</span></div>
+                        <div class="settings-item"><span class="label">مشاركات المنتدى</span><span class="value" id="settingsForumPosts">0</span></div>
+                        <div class="settings-item"><span class="label">متوسط التقييم</span><span class="value gold" id="settingsAvgRating">0.0</span></div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-title"><i class="fas fa-palette"></i> مظهر الموقع</div>
+                        <div class="settings-item"><span class="label">الوضع المظلم</span><div class="toggle-switch active" onclick="toggleSetting(this)"><div class="toggle-dot"></div></div></div>
+                        <div class="settings-item"><span class="label">الوضع المضيء</span><div class="toggle-switch" onclick="toggleSetting(this)"><div class="toggle-dot"></div></div></div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="settings-title"><i class="fas fa-database"></i> إدارة البيانات</div>
+                        <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+                            <button class="btn-sm orange" onclick="exportAllData()" style="width:100%;justify-content:center;padding:10px;"><i class="fas fa-download"></i> تصدير جميع البيانات</button>
+                            <button class="btn-sm green" onclick="syncAllToMainSite()" style="width:100%;justify-content:center;padding:10px;"><i class="fas fa-sync"></i> مزامنة مع الموقع</button>
+                            <button class="btn-sm red" onclick="clearAllData()" style="width:100%;justify-content:center;padding:10px;"><i class="fas fa-trash"></i> مسح جميع البيانات</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 📋 مودال إضافة/تعديل كورس -->
+    <!-- ============================================================ -->
+
+    <div id="courseModal" class="admin-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('courseModal')">&times;</button>
+            <div class="modal-title" id="courseModalTitle"><i class="fas fa-plus-circle"></i> إضافة كورس جديد</div>
+            <div class="modal-body">
+                <input type="hidden" id="editCourseId">
+                <div class="form-group"><label>اسم الكورس</label><input type="text" id="courseNameInput" placeholder="مثال: كورس أساسيات بايثون"></div>
+                <div class="form-row">
+                    <div class="form-group"><label>المستوى الدراسي</label><select id="courseLevelInput"><option value="الصف الأول الثانوي">الصف الأول الثانوي</option><option value="الصف الثاني البكالوري">الصف الثاني البكالوري</option></select></div>
+                    <div class="form-group"><label>السعر (جنيه)</label><input type="number" id="coursePriceInput" placeholder="0" value="150"></div>
+                </div>
+                <div class="form-group"><label>وصف الكورس</label><textarea id="courseDescInput" placeholder="وصف مختصر للكورس..."></textarea></div>
+                <div class="form-group"><label>رابط صورة الكورس</label><input type="text" id="courseImageInput" placeholder="https://example.com/image.jpg"></div>
+                <div class="form-group"><label>حالة الكورس</label><select id="courseStatusInput"><option value="active">نشط (متاح للطلاب)</option><option value="inactive">غير نشط (مخفي)</option></select></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-submit" onclick="saveCourse()"><i class="fas fa-save"></i> حفظ ومزامنة</button>
+                <button class="btn-close" onclick="closeModal('courseModal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 📋 مودال إضافة/تعديل محاضرة -->
+    <!-- ============================================================ -->
+
+    <div id="lectureModal" class="admin-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('lectureModal')">&times;</button>
+            <div class="modal-title" id="lectureModalTitle"><i class="fas fa-plus-circle"></i> إضافة محاضرة جديدة</div>
+            <div class="modal-body">
+                <input type="hidden" id="editLectureId">
+                <input type="hidden" id="editLectureCourseId">
+                <div class="form-group"><label>عنوان المحاضرة</label><input type="text" id="lectureTitleInput" placeholder="مثال: مقدمة في البرمجة"></div>
+                <div class="form-group"><label>الكورس التابع</label><select id="lectureCourseSelect"></select></div>
+                <div class="form-group"><label>رابط فيديو (YouTube ID)</label><input type="text" id="lectureVideoInput" placeholder="dQw4w9WgXcQ"></div>
+                <div class="form-group"><label>وصف المحاضرة</label><textarea id="lectureDescInput" placeholder="وصف مختصر للمحاضرة..."></textarea></div>
+                <div class="form-group"><label>حالة المحاضرة</label><select id="lectureStatusInput"><option value="active">نشطة (متاحة للطلاب)</option><option value="inactive">غير نشطة (مخفية)</option></select></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-submit" onclick="saveLecture()"><i class="fas fa-save"></i> حفظ ومزامنة</button>
+                <button class="btn-close" onclick="closeModal('lectureModal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 📋 مودال عرض الصور (للإعفاءات والمدفوعات) -->
+    <!-- ============================================================ -->
+
+    <div id="imageViewModal" class="admin-modal">
+        <div class="modal-content" style="max-width:650px;">
+            <button class="modal-close" onclick="closeModal('imageViewModal')">&times;</button>
+            <div class="modal-title" id="imageModalTitle"><i class="fas fa-image"></i> عرض الصورة</div>
+            <div class="modal-body" style="text-align:center;">
+                <img id="imageModalPreview" src="" alt="صورة" class="image-preview-large" style="max-width:100%;max-height:500px;border-radius:12px;">
+                <div id="imageModalInfo" style="margin-top:15px;color:var(--text-muted);font-size:14px;"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-close" onclick="closeModal('imageViewModal')">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 📋 مودال عرض تفاصيل الطالب -->
+    <!-- ============================================================ -->
+
+    <div id="studentDetailModal" class="admin-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('studentDetailModal')">&times;</button>
+            <div class="modal-title"><i class="fas fa-user-circle"></i> بيانات الطالب</div>
+            <div class="modal-body" id="studentDetailBody">
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الاسم</span><span class="value" id="detailName">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الهاتف</span><span class="value" id="detailPhone">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">المدرسة</span><span class="value" id="detailSchool">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">المحافظة</span><span class="value" id="detailGovernorate">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الصف</span><span class="value" id="detailGrade">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الرصيد</span><span class="value text-primary" id="detailBalance">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الكورسات</span><span class="value" id="detailCourses">--</span></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-delete" onclick="deleteStudentFromModal()"><i class="fas fa-trash"></i> حذف</button>
+                <button class="btn-close" onclick="closeModal('studentDetailModal')">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 📋 مودال عرض تفاصيل الإعفاء -->
+    <!-- ============================================================ -->
+
+    <div id="exemptionDetailModal" class="admin-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('exemptionDetailModal')">&times;</button>
+            <div class="modal-title"><i class="fas fa-file-alt"></i> تفاصيل طلب الإعفاء</div>
+            <div class="modal-body" id="exemptionDetailBody">
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الطالب</span><span class="value" id="exDetailName">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الهاتف</span><span class="value" id="exDetailPhone">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">اسم الوالد</span><span class="value" id="exDetailFather">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الرقم القومي</span><span class="value" id="exDetailNationalId">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">التاريخ</span><span class="value" id="exDetailDate">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">الحالة</span><span class="value" id="exDetailStatus">--</span></div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03);">
+                    <span class="text-muted">المستندات</span>
+                    <div class="value" id="exDetailDocuments" style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+                </div>
+            </div>
+            <div class="modal-actions" id="exemptionModalActions">
+                <button class="btn-approve" onclick="approveExemptionFromModal()"><i class="fas fa-check"></i> قبول</button>
+                <button class="btn-reject" onclick="rejectExemptionFromModal()"><i class="fas fa-times"></i> رفض</button>
+                <button class="btn-close" onclick="closeModal('exemptionDetailModal')">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 🚀 السكربتات -->
+    <!-- ============================================================ -->
+
+    <script>
+        // ============================================================ //
+        // 🧠 نظام لوحة التحكم الإدارية المتقدمة - التحكم الكامل 🧠
+        // ============================================================ //
+
+        // ====== المتغيرات العامة ======
+        let currentStudentPhone = null;
+        let currentExemptionPhone = null;
+        let currentPaymentPhone = null;
+        let allStudents = [];
+        let allExemptions = [];
+        let allPayments = [];
+        let editingCourseId = null;
+        let editingLectureId = null;
+        let allRatings = [];
+
+        // ====== بيانات الكورسات الافتراضية ======
+        const DEFAULT_COURSES = {
+            'py_month_1': {
+                id: 'py_month_1',
+                title: 'كورس أساسيات بايثون والمتغيرات',
+                level: 'الصف الأول الثانوي',
+                price: 150,
+                description: 'البداية الحقيقية لك في عالم البرمجة! سنتعلم أساسيات لغة بايثون، المتغيرات، وأنواع البيانات.',
+                image: '666.JPEG',
+                status: 'active',
+                lectures: [
+                    { id: 'p1_l1', title: 'مقدمة في البرمجة ولغة بايثون', videoId: 'dQw4w9WgXcQ',
+                        description: 'تعريف البرمجة، تاريخ بايثون، وأهمية تعلم البرمجة.', status: 'active' },
+                    { id: 'p1_l2', title: 'المتغيرات وأنواع البيانات', videoId: 'dQw4w9WgXcQ',
+                        description: 'تعريف المتغيرات، أنواع البيانات.', status: 'active' },
+                    { id: 'p1_l3', title: 'الإدخال والإخراج في بايثون', videoId: 'dQw4w9WgXcQ',
+                        description: 'استخدام input() و print()', status: 'active' },
+                    { id: 'p1_l4', title: 'العوامل في بايثون', videoId: 'dQw4w9WgXcQ',
+                        description: 'العوامل الحسابية، المنطقية، والمقارنة.', status: 'active' }
+                ]
+            },
+            'py_month_2': {
+                id: 'py_month_2',
+                title: 'كورس الشروط والتحكم والحلقات التكرارية',
+                level: 'الصف الأول الثانوي',
+                price: 150,
+                description: 'سنتعلم اتخاذ القرارات في كودك البرمجي باستخدام If-Statements وكتابة حلقات تكرارية ذكية.',
+                image: '111.png',
+                status: 'active',
+                lectures: [
+                    { id: 'p2_l1', title: 'جمل الشرط if و else', videoId: 'dQw4w9WgXcQ',
+                        description: 'اتخاذ القرارات في البرمجة باستخدام if, elif, else.', status: 'active' },
+                    { id: 'p2_l2', title: 'حلقات for التكرارية', videoId: 'dQw4w9WgXcQ',
+                        description: 'التكرار باستخدام for loop مع range() والقوائم.', status: 'active' },
+                    { id: 'p2_l3', title: 'حلقات while التكرارية', videoId: 'dQw4w9WgXcQ',
+                        description: 'التكرار باستخدام while loop وكيفية التحكم فيها.', status: 'active' },
+                    { id: 'p2_l4', title: 'break و continue', videoId: 'dQw4w9WgXcQ',
+                        description: 'التحكم في مسار الحلقات التكرارية.', status: 'active' }
+                ]
+            },
+            'py_month_3': {
+                id: 'py_month_3',
+                title: 'كورس الهياكل والقوائم والدوال البرمجية',
+                level: 'الصف الأول الثانوي',
+                price: 150,
+                description: 'تنظيم الكود بطريقة احترافية! هياكل البيانات وتصميم دوال قابلة لإعادة الاستخدام.',
+                image: '888.JPEG',
+                status: 'active',
+                lectures: [
+                    { id: 'p3_l1', title: 'القوائم (Lists) في بايثون', videoId: 'dQw4w9WgXcQ',
+                        description: 'إنشاء القوائم، إضافة وحذف العناصر، والوصول إليها.', status: 'active' },
+                    { id: 'p3_l2', title: 'القواميس (Dictionaries)', videoId: 'dQw4w9WgXcQ',
+                        description: 'إنشاء القواميس، الوصول للقيم، والتعديل عليها.', status: 'active' },
+                    { id: 'p3_l3', title: 'الدوال البرمجية (Functions)', videoId: 'dQw4w9WgXcQ',
+                        description: 'إنشاء دوال، تمرير المعاملات، وإرجاع القيم.', status: 'active' },
+                    { id: 'p3_l4', title: 'المشاريع الصغيرة والتطبيقات', videoId: 'dQw4w9WgXcQ',
+                        description: 'تطبيق عملي على كل ما تعلمناه.', status: 'active' }
+                ]
+            },
+            'py_3_months_pack': {
+                id: 'py_3_months_pack',
+                title: 'باقة الـ 3 شهور معاً - بايثون كاملة',
+                level: 'الصف الأول الثانوي',
+                price: 300,
+                description: 'باقة متكاملة من كورسات بايثون للصف الأول الثانوي تغطي المنهج كاملاً.',
+                image: '999.JPEG',
+                status: 'active',
+                lectures: [
+                    { id: 'pack_l1', title: 'مقدمة في البرمجة ولغة بايثون', videoId: 'dQw4w9WgXcQ',
+                        description: 'تعريف البرمجة وتاريخ بايثون.', status: 'active' },
+                    { id: 'pack_l2', title: 'المتغيرات وأنواع البيانات', videoId: 'dQw4w9WgXcQ',
+                        description: 'كل ما تحتاج معرفته عن المتغيرات.', status: 'active' },
+                    { id: 'pack_l3', title: 'جمل الشرط if و else', videoId: 'dQw4w9WgXcQ',
+                        description: 'اتخاذ القرارات في الكود.', status: 'active' },
+                    { id: 'pack_l4', title: 'حلقات for و while', videoId: 'dQw4w9WgXcQ',
+                        description: 'التكرار والحلقات بأنواعها.', status: 'active' },
+                    { id: 'pack_l5', title: 'القوائم والقواميس', videoId: 'dQw4w9WgXcQ',
+                        description: 'هياكل البيانات في بايثون.', status: 'active' },
+                    { id: 'pack_l6', title: 'الدوال البرمجية', videoId: 'dQw4w9WgXcQ',
+                        description: 'تصميم دوال قابلة لإعادة الاستخدام.', status: 'active' }
+                ]
+            },
+            'py_exam_free': {
+                id: 'py_exam_free',
+                title: 'المراجعة النهائية لـ 1ث',
+                level: 'الصف الأول الثانوي',
+                price: 0,
+                description: 'جلسات مراجعة مكثفة مجانية ليلة الامتحان.',
+                image: '111.png',
+                status: 'active',
+                lectures: [
+                    { id: 'free_l1', title: 'مراجعة شاملة على بايثون', videoId: 'dQw4w9WgXcQ',
+                        description: 'مراجعة كل مفاهيم بايثون في جلسة واحدة.', status: 'active' },
+                    { id: 'free_l2', title: 'حل نماذج الامتحانات', videoId: 'dQw4w9WgXcQ',
+                        description: 'حل نماذج رسمية وتوقع الأسئلة.', status: 'active' }
+                ]
+            },
+            'ai_month_1': {
+                id: 'ai_month_1',
+                title: 'كورس مبادئ الذكاء الاصطناعي والتعلم الآلي',
+                level: 'الصف الثاني البكالوري',
+                price: 150,
+                description: 'افهم الأساس النظري والعملي لعلم الذكاء الاصطناعي.',
+                image: '222.JPEG',
+                status: 'active',
+                lectures: [
+                    { id: 'ai1_l1', title: 'مقدمة في الذكاء الاصطناعي', videoId: 'dQw4w9WgXcQ',
+                        description: 'تعريف الذكاء الاصطناعي وتاريخه.', status: 'active' },
+                    { id: 'ai1_l2', title: 'التعلم الآلي وأنواعه', videoId: 'dQw4w9WgXcQ',
+                        description: 'التعلم تحت الإشراف، بدون إشراف، والتعزيزي.', status: 'active' },
+                    { id: 'ai1_l3', title: 'البيانات وأهميتها في التعلم الآلي', videoId: 'dQw4w9WgXcQ',
+                        description: 'جمع البيانات وتنظيفها وتجهيزها.', status: 'active' }
+                ]
+            },
+            'ai_month_2': {
+                id: 'ai_month_2',
+                title: 'كورس الشبكات العصبية والتعرف على الأنماط',
+                level: 'الصف الثاني البكالوري',
+                price: 150,
+                description: 'الغوص في أعماق الشبكات العصبية الاصطناعية.',
+                image: '333.JPEG',
+                status: 'active',
+                lectures: [
+                    { id: 'ai2_l1', title: 'مقدمة في الشبكات العصبية', videoId: 'dQw4w9WgXcQ',
+                        description: 'تعريف الشبكات العصبية وتركيبها.', status: 'active' },
+                    { id: 'ai2_l2', title: 'طبقات الشبكة العصبية', videoId: 'dQw4w9WgXcQ',
+                        description: 'طبقات المدخلات، المخفية، والمخرجات.', status: 'active' },
+                    { id: 'ai2_l3', title: 'التدريب والانتشار العكسي', videoId: 'dQw4w9WgXcQ',
+                        description: 'كيف تتعلم الشبكات العصبية.', status: 'active' }
+                ]
+            },
+            'ai_month_3': {
+                id: 'ai_month_3',
+                title: 'كورس الأنظمة الخبيرة ومعالجة اللغات الطبيعية',
+                level: 'الصف الثاني البكالوري',
+                price: 150,
+                description: 'فهم اللغات الطبيعية وبناء أنظمة خبيرة.',
+                image: '444.JPEG',
+                status: 'active',
+                lectures: [
+                    { id: 'ai3_l1', title: 'مقدمة في معالجة اللغات الطبيعية (NLP)', videoId: 'dQw4w9WgXcQ',
+                        description: 'تعريف NLP واستخداماتها.', status: 'active' },
+                    { id: 'ai3_l2', title: 'الأنظمة الخبيرة', videoId: 'dQw4w9WgXcQ',
+                        description: 'بناء أنظمة خبيرة قادرة على اتخاذ القرارات.', status: 'active' },
+                    { id: 'ai3_l3', title: 'تطبيقات الذكاء الاصطناعي', videoId: 'dQw4w9WgXcQ',
+                        description: 'تطبيقات عملية للذكاء الاصطناعي.', status: 'active' }
+                ]
+            },
+            'ai_3_months_pack': {
+                id: 'ai_3_months_pack',
+                title: 'الباقة البلاتينية للـ 3 شهور معاً - الذكاء الاصطناعي',
+                level: 'الصف الثاني البكالوري',
+                price: 300,
+                description: 'باقة متكاملة من كورسات الذكاء الاصطناعي للصف الثاني البكالوري.',
+                image: '555.JPEG',
+                status: 'active',
+                lectures: [
+                    { id: 'aipack_l1', title: 'مقدمة في الذكاء الاصطناعي', videoId: 'dQw4w9WgXcQ',
+                        description: 'تعريف الذكاء الاصطناعي وتاريخه.', status: 'active' },
+                    { id: 'aipack_l2', title: 'التعلم الآلي أساسيات', videoId: 'dQw4w9WgXcQ',
+                        description: 'أنواع التعلم الآلي.', status: 'active' },
+                    { id: 'aipack_l3', title: 'الشبكات العصبية مقدمة', videoId: 'dQw4w9WgXcQ',
+                        description: 'تركيب الشبكات العصبية.', status: 'active' },
+                    { id: 'aipack_l4', title: 'معالجة اللغات الطبيعية', videoId: 'dQw4w9WgXcQ',
+                        description: 'NLP والأنظمة الخبيرة.', status: 'active' }
+                ]
+            },
+            'ai_exam_free': {
+                id: 'ai_exam_free',
+                title: 'المراجعة النهائية للبكالوريا',
+                level: 'الصف الثاني البكالوري',
+                price: 0,
+                description: 'مراجعة شاملة للبكالوريا المصرية.',
+                image: '111.png',
+                status: 'active',
+                lectures: [
+                    { id: 'aifree_l1', title: 'مراجعة شاملة للذكاء الاصطناعي', videoId: 'dQw4w9WgXcQ',
+                        description: 'كل ما تحتاجه للامتحان.', status: 'active' },
+                    { id: 'aifree_l2', title: 'حل نماذج البكالوريا', videoId: 'dQw4w9WgXcQ',
+                        description: 'حل نماذج رسمية.', status: 'active' }
+                ]
+            }
+        };
+
+        // ============================================================ //
+        // 🔐 التحقق من جلسة المدير
+        // ============================================================ //
+
+        function checkAdminSession() {
+            const adminSession = JSON.parse(localStorage.getItem('admin_session'));
+            if (!adminSession || !adminSession.isAdmin) {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // ============================================================ //
+        // 🕐 تحديث الوقت
+        // ============================================================ //
+
+        function updateDateTime() {
+            const now = new Date();
+            document.getElementById('dateTimeText').innerText = now.toLocaleString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+        }
+
+        // ============================================================ //
+        // 📚 الحصول على بيانات الكورسات من localStorage
+        // ============================================================ //
+
+        function getCoursesData() {
+            let courses = localStorage.getItem('admin_courses_data');
+            if (!courses) {
+                localStorage.setItem('admin_courses_data', JSON.stringify(DEFAULT_COURSES));
+                return DEFAULT_COURSES;
+            }
+            return JSON.parse(courses);
+        }
+
+        function saveCoursesData(courses) {
+            localStorage.setItem('admin_courses_data', JSON.stringify(courses));
+            // تحديث localStorage للموقع الرئيسي
+            localStorage.setItem('courseLecturesData', JSON.stringify(courses));
+            if (window.courseLecturesData) {
+                window.courseLecturesData = courses;
+            }
+        }
+
+        // ============================================================ //
+        // ⭐ الحصول على بيانات التقييمات
+        // ============================================================ //
+
+        function getRatingsData() {
+            let ratings = localStorage.getItem('platform_ratings');
+            if (!ratings) {
+                // إضافة تقييمات تجريبية حقيقية
+                const sampleRatings = [
+                    { student: 'محمد شريف عبد الحميد', phone: '01012345678', rating: 5, date: new Date(Date.now() -
+                            86400000).toISOString() },
+                    { student: 'فاطمة حامد إبراهيم مطر', phone: '01087654321', rating: 4, date: new Date(Date.now() -
+                            172800000).toISOString() },
+                    { student: 'أحمد محمود فرج', phone: '01011112222', rating: 5, date: new Date(Date.now() -
+                            259200000).toISOString() },
+                    { student: 'سارة علي حسن', phone: '01033334444', rating: 3, date: new Date(Date.now() -
+                            345600000).toISOString() },
+                    { student: 'يوسف حسن محمود', phone: '01055556666', rating: 2, date: new Date(Date.now() -
+                            432000000).toISOString() },
+                    { student: 'منة الله رأفت', phone: '01077778888', rating: 5, date: new Date(Date.now() -
+                            518400000).toISOString() },
+                    { student: 'شريف الهواري', phone: '01099990000', rating: 4, date: new Date(Date.now() -
+                            604800000).toISOString() },
+                    { student: 'سيف الدين مصطفى', phone: '01022223333', rating: 5, date: new Date(Date.now() -
+                            691200000).toISOString() },
+                    { student: 'أروى سامح الشامي', phone: '01044445555', rating: 3, date: new Date(Date.now() -
+                            777600000).toISOString() },
+                    { student: 'محمود بدوي الجزار', phone: '01066667777', rating: 4, date: new Date(Date.now() -
+                            864000000).toISOString() }
+                ];
+                localStorage.setItem('platform_ratings', JSON.stringify(sampleRatings));
+                return sampleRatings;
+            }
+            return JSON.parse(ratings);
+        }
+
+        function saveRatingsData(ratings) {
+            localStorage.setItem('platform_ratings', JSON.stringify(ratings));
+        }
+
+        // ============================================================ //
+        // 💳 الحصول على بيانات المدفوعات
+        // ============================================================ //
+
+        function getPaymentsData() {
+            let payments = localStorage.getItem('payment_requests');
+            if (!payments) {
+                const samplePayments = [{
+                    id: 'pay_001',
+                    student: 'محمد شريف',
+                    phone: '01012345678',
+                    amount: 150,
+                    method: 'إنستا باي',
+                    screenshot: '',
+                    status: 'pending',
+                    date: new Date(Date.now() - 3600000).toISOString(),
+                    senderNumber: '01012345678'
+                }, {
+                    id: 'pay_002',
+                    student: 'فاطمة حامد',
+                    phone: '01087654321',
+                    amount: 300,
+                    method: 'كاش موبايل',
+                    screenshot: '',
+                    status: 'pending',
+                    date: new Date(Date.now() - 7200000).toISOString(),
+                    senderNumber: '01087654321'
+                }];
+                localStorage.setItem('payment_requests', JSON.stringify(samplePayments));
+                return samplePayments;
+            }
+            return JSON.parse(payments);
+        }
+
+        function savePaymentsData(payments) {
+            localStorage.setItem('payment_requests', JSON.stringify(payments));
+        }
+
+        // ============================================================ //
+        // 🔄 مزامنة جميع البيانات مع الموقع الرئيسي
+        // ============================================================ //
+
+        function syncAllToMainSite() {
+            // مزامنة الكورسات
+            const courses = getCoursesData();
+            localStorage.setItem('courseLecturesData', JSON.stringify(courses));
+            if (window.courseLecturesData) {
+                window.courseLecturesData = courses;
+            }
+
+            // مزامنة التقييمات
+            const ratings = getRatingsData();
+            localStorage.setItem('platform_ratings', JSON.stringify(ratings));
+
+            // مزامنة المدفوعات
+            const payments = getPaymentsData();
+            localStorage.setItem('payment_requests', JSON.stringify(payments));
+
+            showNotification('✅ تمت مزامنة جميع البيانات مع الموقع الرئيسي بنجاح!', 'success');
+            refreshAllData();
+        }
+
+        // ============================================================ //
+        // 📊 تحديث جميع البيانات
+        // ============================================================ //
+
+        function refreshAllData() {
+            updateDashboardStats();
+            refreshStudentsList();
+            refreshExemptionsList();
+            refreshPaymentsList();
+            refreshCoursesList();
+            refreshLecturesList();
+            refreshRatingsList();
+            refreshForumList();
+            refreshBillingList();
+            refreshWalletList();
+            updateBadges();
+            updateSettings();
+            updateRecentActivities();
+            showNotification('✅ تم تحديث جميع البيانات!', 'success');
+        }
+
+        // ============================================================ //
+        // 📈 تحديث الإحصائيات
+        // ============================================================ //
+
+        function updateDashboardStats() {
+            allStudents = JSON.parse(localStorage.getItem('students_db')) || [];
+            const courses = getCoursesData();
+            const ratings = getRatingsData();
+            const payments = getPaymentsData();
+            const courseIds = Object.keys(courses);
+            let totalLectures = 0;
+            let activeCourses = 0;
+
+            courseIds.forEach(id => {
+                const course = courses[id];
+                if (course.status !== 'inactive') activeCourses++;
+                if (course.lectures) {
+                    course.lectures.forEach(l => {
+                        if (l.status !== 'inactive') totalLectures++;
+                    });
+                }
+            });
+
+            let total = allStudents.length;
+            let active = allStudents.filter(s => s.status === 'approved').length;
+            let totalRevenue = 0;
+            let exemptions = 0;
+            let pendingPayments = payments.filter(p => p.status === 'pending').length;
+
+            allStudents.forEach(student => {
+                totalRevenue += (student.walletBalance || 0);
+                if (student.billingHistory) {
+                    student.billingHistory.forEach(bill => {
+                        if (bill.status === 'approved') totalRevenue += (bill.amount || 0);
+                    });
+                }
+                const exemptionKey = 'exemption_request_' + student.phone;
+                const ex = JSON.parse(localStorage.getItem(exemptionKey));
+                if (ex && ex.status === 'pending') exemptions++;
+            });
+
+            // حساب متوسط التقييم
+            let avgRating = 0;
+            if (ratings.length > 0) {
+                const sum = ratings.reduce((acc, r) => acc + r.rating, 0);
+                avgRating = sum / ratings.length;
+            }
+
+            document.getElementById('statTotalStudents').innerText = total;
+            document.getElementById('statActiveStudents').innerText = active;
+            document.getElementById('statExemptions').innerText = exemptions;
+            document.getElementById('statPendingPayments').innerText = pendingPayments;
+            document.getElementById('statRevenue').innerHTML = totalRevenue.toFixed(2) +
+                ' <span class="currency">جنية</span>';
+            document.getElementById('statAvgRating').innerText = avgRating.toFixed(1);
+        }
+
+        // ============================================================ //
+        // 👨‍🎓 قائمة الطلاب
+        // ============================================================ //
+
+        function refreshStudentsList() {
+            allStudents = JSON.parse(localStorage.getItem('students_db')) || [];
+            const tbody = document.getElementById('studentsTableBody');
+            const searchTerm = document.getElementById('studentSearchInput')?.value.toLowerCase() || '';
+
+            let filtered = allStudents;
+            if (searchTerm) {
+                filtered = allStudents.filter(s =>
+                    (s.name && s.name.toLowerCase().includes(searchTerm)) ||
+                    (s.phone && s.phone.includes(searchTerm))
+                );
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="no-data">لا يوجد طلاب</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            filtered.forEach((student, index) => {
+                const statusClass = student.status === 'approved' ? 'active' : 'pending';
+                const statusText = student.status === 'approved' ? '✅ مفعل' : '⏳ قيد المراجعة';
+                const initial = student.name ? student.name.charAt(0) : 'ط';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar-cell">${initial}</div>
+                            <div class="user-info">
+                                <div class="name">${student.name || 'غير معروف'}</div>
+                                <div class="phone">${student.school || ''}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${student.phone}</td>
+                    <td>${student.grade || 'غير محدد'}</td>
+                    <td>${(student.walletBalance || 0).toFixed(2)} جنيه</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="view-btn" onclick="viewStudent('${student.phone}')"><i class="fas fa-eye"></i></button>
+                            <button class="delete-btn" onclick="deleteStudent('${student.phone}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterStudents() {
+            refreshStudentsList();
+        }
+
+        function viewStudent(phone) {
+            currentStudentPhone = phone;
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            const student = students.find(s => s.phone === phone);
+            if (!student) { showNotification('الطالب غير موجود!', 'error'); return; }
+
+            document.getElementById('detailName').innerText = student.name || 'غير معروف';
+            document.getElementById('detailPhone').innerText = student.phone;
+            document.getElementById('detailSchool').innerText = student.school || 'غير مسجل';
+            document.getElementById('detailGovernorate').innerText = student.governorate || 'غير مسجل';
+            document.getElementById('detailGrade').innerText = student.grade || 'غير محدد';
+            document.getElementById('detailBalance').innerText = (student.walletBalance || 0).toFixed(2) + ' جنيه';
+            document.getElementById('detailCourses').innerText = (student.purchasedCourses || []).length + ' كورس';
+
+            document.getElementById('studentDetailModal').style.display = 'flex';
+        }
+
+        function deleteStudent(phone) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذا الطالب نهائياً؟')) return;
+            let students = JSON.parse(localStorage.getItem('students_db')) || [];
+            students = students.filter(s => s.phone !== phone);
+            localStorage.setItem('students_db', JSON.stringify(students));
+            localStorage.removeItem('active_session_' + phone);
+            refreshAllData();
+            showNotification('✅ تم حذف الطالب!', 'success');
+        }
+
+        function deleteStudentFromModal() {
+            if (currentStudentPhone) { deleteStudent(currentStudentPhone);
+                closeModal('studentDetailModal'); }
+        }
+
+        function exportStudentsData() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            if (students.length === 0) { showNotification('لا توجد بيانات!', 'error'); return; }
+            let csv = 'الاسم,الهاتف,المدرسة,المحافظة,الصف,الرصيد,الحالة\n';
+            students.forEach(s => {
+                csv +=
+                    `${s.name || ''},${s.phone},${s.school || ''},${s.governorate || ''},${s.grade || ''},${s.walletBalance || 0},${s.status || ''}\n`;
+            });
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `طلاب_المنصة_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            showNotification('✅ تم التصدير!', 'success');
+        }
+
+        // ============================================================ //
+        // 🙏 طلبات الإعفاء مع الصور
+        // ============================================================ //
+
+        function refreshExemptionsList() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            const tbody = document.getElementById('exemptionsTableBody');
+            allExemptions = [];
+
+            students.forEach(student => {
+                const exemptionKey = 'exemption_request_' + student.phone;
+                const exemption = JSON.parse(localStorage.getItem(exemptionKey));
+                if (exemption) {
+                    allExemptions.push({ ...exemption, studentPhone: student.phone, studentName: student.name ||
+                            'غير معروف' });
+                }
+            });
+
+            if (allExemptions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="no-data">لا توجد طلبات</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            allExemptions.forEach((ex, index) => {
+                const statusClass = ex.status === 'approved' ? 'approved' : (ex.status === 'rejected' ? 'rejected' :
+                    'pending');
+                const statusText = ex.status === 'approved' ? '✅ مقبول' : (ex.status === 'rejected' ? '❌ مرفوض' :
+                    '⏳ قيد المراجعة');
+
+                // عرض أسماء المستندات
+                const docs = [];
+                if (ex.deathCertificate) docs.push('📄 شهادة وفاة');
+                if (ex.fatherIdCard) docs.push('🪪 بطاقة الرقم القومي');
+                if (ex.birthCertificate) docs.push('📄 شهادة ميلاد');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${ex.studentName}</td>
+                    <td>${ex.studentPhone}</td>
+                    <td>${ex.fatherName || 'غير مسجل'}</td>
+                    <td>
+                        <div class="action-btns">
+                            ${docs.map(d => `<span style="font-size:11px;color:var(--text-muted);">${d}</span>`).join(' ')}
+                            ${ex.deathCertificate ? `<button class="view-btn" onclick="viewExemptionImage('${ex.studentPhone}','deathCertificate')"><i class="fas fa-image"></i></button>` : ''}
+                            ${ex.fatherIdCard ? `<button class="view-btn" onclick="viewExemptionImage('${ex.studentPhone}','fatherIdCard')"><i class="fas fa-image"></i></button>` : ''}
+                            ${ex.birthCertificate ? `<button class="view-btn" onclick="viewExemptionImage('${ex.studentPhone}','birthCertificate')"><i class="fas fa-image"></i></button>` : ''}
+                        </div>
+                    </td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="view-btn" onclick="viewExemption('${ex.studentPhone}')"><i class="fas fa-eye"></i></button>
+                            ${ex.status === 'pending' ? `
+                                <button class="approve-btn" onclick="approveExemption('${ex.studentPhone}')"><i class="fas fa-check"></i></button>
+                                <button class="reject-btn" onclick="rejectExemption('${ex.studentPhone}')"><i class="fas fa-times"></i></button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function viewExemptionImage(phone, docType) {
+            const exemptionKey = 'exemption_request_' + phone;
+            const exemption = JSON.parse(localStorage.getItem(exemptionKey));
+            if (!exemption) { showNotification('طلب الإعفاء غير موجود!', 'error'); return; }
+
+            let imageData = '';
+            let docName = '';
+            if (docType === 'deathCertificate') {
+                imageData = exemption.deathCertificateData || '';
+                docName = 'شهادة الوفاة';
+            } else if (docType === 'fatherIdCard') {
+                imageData = exemption.fatherIdCardData || '';
+                docName = 'بطاقة الرقم القومي';
+            } else if (docType === 'birthCertificate') {
+                imageData = exemption.birthCertificateData || '';
+                docName = 'شهادة الميلاد';
+            }
+
+            if (!imageData) {
+                showNotification('لا توجد صورة لهذا المستند!', 'error');
+                return;
+            }
+
+            document.getElementById('imageModalTitle').innerHTML = `<i class="fas fa-image"></i> ${docName}`;
+            document.getElementById('imageModalPreview').src = imageData;
+            document.getElementById('imageModalInfo').innerHTML = `📄 ${docName} - ${exemption.studentName}`;
+            document.getElementById('imageViewModal').style.display = 'flex';
+        }
+
+        function viewExemption(phone) {
+            currentExemptionPhone = phone;
+            const exemptionKey = 'exemption_request_' + phone;
+            const exemption = JSON.parse(localStorage.getItem(exemptionKey));
+            if (!exemption) { showNotification('طلب الإعفاء غير موجود!', 'error'); return; }
+
+            document.getElementById('exDetailName').innerText = exemption.studentName || 'غير معروف';
+            document.getElementById('exDetailPhone').innerText = exemption.studentPhone;
+            document.getElementById('exDetailFather').innerText = exemption.fatherName || 'غير مسجل';
+            document.getElementById('exDetailNationalId').innerText = exemption.nationalId || 'غير مسجل';
+            document.getElementById('exDetailDate').innerText = exemption.submittedAt || 'غير محدد';
+
+            const statusText = exemption.status === 'approved' ? '✅ مقبول' :
+                (exemption.status === 'rejected' ? '❌ مرفوض' : '⏳ قيد المراجعة');
+            document.getElementById('exDetailStatus').innerHTML =
+                `<span class="status-badge ${exemption.status === 'approved' ? 'approved' : (exemption.status === 'rejected' ? 'rejected' : 'pending')}">${statusText}</span>`;
+
+            // عرض المستندات مع إمكانية العرض
+            let docsHTML = '';
+            if (exemption.deathCertificateData) {
+                docsHTML +=
+                    `<button class="view-btn" onclick="viewExemptionImage('${phone}','deathCertificate')"><i class="fas fa-image"></i> شهادة وفاة</button>`;
+            }
+            if (exemption.fatherIdCardData) {
+                docsHTML +=
+                    `<button class="view-btn" onclick="viewExemptionImage('${phone}','fatherIdCard')"><i class="fas fa-image"></i> بطاقة القومي</button>`;
+            }
+            if (exemption.birthCertificateData) {
+                docsHTML +=
+                    `<button class="view-btn" onclick="viewExemptionImage('${phone}','birthCertificate')"><i class="fas fa-image"></i> شهادة ميلاد</button>`;
+            }
+            if (!docsHTML) docsHTML = '<span class="text-muted">لا توجد مستندات مرفوعة</span>';
+            document.getElementById('exDetailDocuments').innerHTML = docsHTML;
+
+            const actionsDiv = document.getElementById('exemptionModalActions');
+            if (exemption.status === 'pending') {
+                actionsDiv.innerHTML = `
+                    <button class="btn-approve" onclick="approveExemptionFromModal()"><i class="fas fa-check"></i> قبول</button>
+                    <button class="btn-reject" onclick="rejectExemptionFromModal()"><i class="fas fa-times"></i> رفض</button>
+                    <button class="btn-close" onclick="closeModal('exemptionDetailModal')">إغلاق</button>
+                `;
+            } else {
+                actionsDiv.innerHTML =
+                    `<button class="btn-close" onclick="closeModal('exemptionDetailModal')">إغلاق</button>`;
+            }
+            document.getElementById('exemptionDetailModal').style.display = 'flex';
+        }
+
+        function approveExemption(phone) {
+            if (!confirm('✅ قبول طلب الإعفاء؟')) return;
+            const exemptionKey = 'exemption_request_' + phone;
+            const exemption = JSON.parse(localStorage.getItem(exemptionKey));
+            if (exemption) { exemption.status = 'approved';
+                localStorage.setItem(exemptionKey, JSON.stringify(exemption));
+                refreshAllData();
+                showNotification('✅ تم قبول الإعفاء!', 'success'); }
+        }
+
+        function rejectExemption(phone) {
+            if (!confirm('❌ رفض طلب الإعفاء؟')) return;
+            const exemptionKey = 'exemption_request_' + phone;
+            const exemption = JSON.parse(localStorage.getItem(exemptionKey));
+            if (exemption) { exemption.status = 'rejected';
+                localStorage.setItem(exemptionKey, JSON.stringify(exemption));
+                refreshAllData();
+                showNotification('❌ تم رفض الإعفاء.', 'info'); }
+        }
+
+        function approveExemptionFromModal() {
+            if (currentExemptionPhone) { approveExemption(currentExemptionPhone);
+                closeModal('exemptionDetailModal'); }
+        }
+
+        function rejectExemptionFromModal() {
+            if (currentExemptionPhone) { rejectExemption(currentExemptionPhone);
+                closeModal('exemptionDetailModal'); }
+        }
+
+        // ============================================================ //
+        // 💳 المدفوعات مع الصور والموافقة
+        // ============================================================ //
+
+        function refreshPaymentsList() {
+            allPayments = getPaymentsData();
+            const tbody = document.getElementById('paymentsTableBody');
+
+            if (allPayments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-data">لا توجد طلبات دفع</td></tr>';
+                return;
+            }
+
+            // ترتيب حسب التاريخ (الأحدث أولاً)
+            allPayments.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            tbody.innerHTML = '';
+            allPayments.forEach((payment, index) => {
+                const statusClass = payment.status === 'approved' ? 'approved' : (payment.status === 'rejected' ?
+                    'rejected' : 'waiting');
+                const statusText = payment.status === 'approved' ? '✅ معتمد' : (payment.status === 'rejected' ?
+                    '❌ مرفوض' : '⏳ قيد المراجعة');
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${payment.student || 'غير معروف'}</td>
+                    <td>${payment.phone || 'غير معروف'}</td>
+                    <td style="color:#ffcc00;font-weight:700;">${payment.amount || 0} جنيه</td>
+                    <td>${payment.method || 'غير معروف'}</td>
+                    <td>
+                        ${payment.screenshot ? 
+                            `<button class="view-btn" onclick="viewPaymentImage('${payment.id}')"><i class="fas fa-image"></i> عرض الصورة</button>` :
+                            '<span class="text-muted">لا توجد صورة</span>'
+                        }
+                    </td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            ${payment.status === 'pending' ? `
+                                <button class="approve-btn" onclick="approvePayment('${payment.id}')"><i class="fas fa-check"></i> اعتماد</button>
+                                <button class="reject-btn" onclick="rejectPayment('${payment.id}')"><i class="fas fa-times"></i> رفض</button>
+                            ` : ''}
+                            <button class="delete-btn" onclick="deletePayment('${payment.id}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function viewPaymentImage(paymentId) {
+            const payments = getPaymentsData();
+            const payment = payments.find(p => p.id === paymentId);
+            if (!payment || !payment.screenshot) {
+                showNotification('لا توجد صورة لهذه العملية!', 'error');
+                return;
+            }
+
+            document.getElementById('imageModalTitle').innerHTML =
+                `<i class="fas fa-image"></i> صورة إثبات التحويل - ${payment.student}`;
+            document.getElementById('imageModalPreview').src = payment.screenshot;
+            document.getElementById('imageModalInfo').innerHTML = `
+                💰 المبلغ: ${payment.amount} جنيه<br>
+                📱 طريقة الدفع: ${payment.method}<br>
+                📞 رقم المرسل: ${payment.senderNumber || 'غير معروف'}<br>
+                📅 التاريخ: ${new Date(payment.date).toLocaleString('ar-EG', {hour12:true})}
+            `;
+            document.getElementById('imageViewModal').style.display = 'flex';
+        }
+
+        function approvePayment(paymentId) {
+            if (!confirm('✅ هل تريد اعتماد هذه العملية وإضافة الرصيد للطالب؟')) return;
+
+            const payments = getPaymentsData();
+            const paymentIndex = payments.findIndex(p => p.id === paymentId);
+            if (paymentIndex === -1) { showNotification('العملية غير موجودة!', 'error'); return; }
+
+            const payment = payments[paymentIndex];
+            if (payment.status === 'approved') { showNotification('هذه العملية معتمدة بالفعل!', 'info'); return; }
+
+            // تحديث حالة الدفع
+            payment.status = 'approved';
+            payments[paymentIndex] = payment;
+            savePaymentsData(payments);
+
+            // إضافة الرصيد للطالب
+            let students = JSON.parse(localStorage.getItem('students_db')) || [];
+            const studentIndex = students.findIndex(s => s.phone === payment.phone);
+            if (studentIndex !== -1) {
+                students[studentIndex].walletBalance = (students[studentIndex].walletBalance || 0) + payment.amount;
+
+                // إضافة فاتورة
+                if (!students[studentIndex].billingHistory) students[studentIndex].billingHistory = [];
+                students[studentIndex].billingHistory.unshift({
+                    id: Math.floor(100000 + Math.random() * 900000).toString(),
+                    invoiceNumber: payment.id,
+                    method: payment.method,
+                    time: new Date().toLocaleString('ar-EG', { hour12: true }),
+                    status: 'approved',
+                    amount: payment.amount
+                });
+
+                localStorage.setItem('students_db', JSON.stringify(students));
+            }
+
+            refreshAllData();
+            showNotification(`✅ تم اعتماد الدفع وإضافة ${payment.amount} جنيه للطالب!`, 'success');
+        }
+
+        function rejectPayment(paymentId) {
+            if (!confirm('❌ هل تريد رفض هذه العملية؟')) return;
+
+            const payments = getPaymentsData();
+            const paymentIndex = payments.findIndex(p => p.id === paymentId);
+            if (paymentIndex === -1) { showNotification('العملية غير موجودة!', 'error'); return; }
+
+            payments[paymentIndex].status = 'rejected';
+            savePaymentsData(payments);
+            refreshAllData();
+            showNotification('❌ تم رفض العملية.', 'info');
+        }
+
+        function deletePayment(paymentId) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذه العملية؟')) return;
+
+            let payments = getPaymentsData();
+            payments = payments.filter(p => p.id !== paymentId);
+            savePaymentsData(payments);
+            refreshAllData();
+            showNotification('🗑️ تم حذف العملية!', 'success');
+        }
+
+        // ============================================================ //
+        // 📚 إدارة الكورسات
+        // ============================================================ //
+
+        function refreshCoursesList() {
+            const courses = getCoursesData();
+            const tbody = document.getElementById('coursesTableBody');
+            const courseIds = Object.keys(courses);
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+
+            if (courseIds.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-data">لا توجد كورسات</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = '';
+            courseIds.forEach((id, index) => {
+                const course = courses[id];
+                let subscribers = 0;
+                students.forEach(student => {
+                    if (student.purchasedCourses && student.purchasedCourses.includes(id)) {
+                        subscribers++;
+                    }
+                });
+
+                const statusClass = course.status === 'active' ? 'active' : 'inactive';
+                const statusText = course.status === 'active' ? '✅ منشور' : '⛔ مخفي';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${course.title || 'بدون عنوان'}</td>
+                    <td>${course.level || 'غير محدد'}</td>
+                    <td>${course.price === 0 ? '🆓 مجاناً' : course.price + ' جنيه'}</td>
+                    <td>${(course.lectures || []).length} محاضرة</td>
+                    <td>${subscribers} طالب</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="edit-btn" onclick="editCourse('${id}')"><i class="fas fa-edit"></i></button>
+                            <button class="delete-btn" onclick="deleteCourse('${id}')"><i class="fas fa-trash"></i></button>
+                            ${course.status === 'active' ? 
+                                `<button class="unpublish-btn" onclick="toggleCourseStatus('${id}','inactive')"><i class="fas fa-eye-slash"></i></button>` :
+                                `<button class="publish-btn" onclick="toggleCourseStatus('${id}','active')"><i class="fas fa-eye"></i></button>`
+                            }
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleCourseStatus(courseId, newStatus) {
+            const courses = getCoursesData();
+            if (courses[courseId]) {
+                courses[courseId].status = newStatus;
+                saveCoursesData(courses);
+                syncAllToMainSite();
+                refreshAllData();
+                showNotification(`✅ تم ${newStatus === 'active' ? 'نشر' : 'إخفاء'} الكورس!`, 'success');
+            }
+        }
+
+        function openAddCourseModal() {
+            editingCourseId = null;
+            document.getElementById('courseModalTitle').innerHTML = '<i class="fas fa-plus-circle"></i> إضافة كورس جديد';
+            document.getElementById('courseNameInput').value = '';
+            document.getElementById('courseLevelInput').value = 'الصف الأول الثانوي';
+            document.getElementById('coursePriceInput').value = '150';
+            document.getElementById('courseDescInput').value = '';
+            document.getElementById('courseImageInput').value = '';
+            document.getElementById('courseStatusInput').value = 'active';
+            document.getElementById('editCourseId').value = '';
+            document.getElementById('courseModal').style.display = 'flex';
+        }
+
+        function editCourse(courseId) {
+            const courses = getCoursesData();
+            const course = courses[courseId];
+            if (!course) { showNotification('الكورس غير موجود!', 'error'); return; }
+
+            editingCourseId = courseId;
+            document.getElementById('courseModalTitle').innerHTML = '<i class="fas fa-edit"></i> تعديل الكورس';
+            document.getElementById('courseNameInput').value = course.title || '';
+            document.getElementById('courseLevelInput').value = course.level || 'الصف الأول الثانوي';
+            document.getElementById('coursePriceInput').value = course.price || 0;
+            document.getElementById('courseDescInput').value = course.description || '';
+            document.getElementById('courseImageInput').value = course.image || '';
+            document.getElementById('courseStatusInput').value = course.status || 'active';
+            document.getElementById('editCourseId').value = courseId;
+            document.getElementById('courseModal').style.display = 'flex';
+        }
+
+        function saveCourse() {
+            const courses = getCoursesData();
+            const id = document.getElementById('editCourseId').value;
+            const title = document.getElementById('courseNameInput').value.trim();
+            const level = document.getElementById('courseLevelInput').value;
+            const price = parseFloat(document.getElementById('coursePriceInput').value) || 0;
+            const description = document.getElementById('courseDescInput').value.trim();
+            const image = document.getElementById('courseImageInput').value.trim();
+            const status = document.getElementById('courseStatusInput').value;
+
+            if (!title) { showNotification('يرجى إدخال اسم الكورس!', 'error'); return; }
+
+            let courseId = id;
+            if (!courseId) {
+                courseId = 'course_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+                courses[courseId] = {
+                    id: courseId,
+                    title: title,
+                    level: level,
+                    price: price,
+                    description: description || 'لا يوجد وصف',
+                    image: image || '111.png',
+                    status: status,
+                    lectures: []
+                };
+            } else {
+                courses[courseId].title = title;
+                courses[courseId].level = level;
+                courses[courseId].price = price;
+                courses[courseId].description = description || 'لا يوجد وصف';
+                if (image) courses[courseId].image = image;
+                courses[courseId].status = status;
+            }
+
+            saveCoursesData(courses);
+            closeModal('courseModal');
+            syncAllToMainSite();
+            refreshAllData();
+            showNotification('✅ تم حفظ الكورس ومزامنته مع الموقع بنجاح!', 'success');
+        }
+
+        function deleteCourse(courseId) {
+            if (!confirm(`⚠️ هل أنت متأكد من حذف الكورس وجميع محاضراته؟`)) return;
+            const courses = getCoursesData();
+            delete courses[courseId];
+            saveCoursesData(courses);
+            syncAllToMainSite();
+            refreshAllData();
+            showNotification('🗑️ تم حذف الكورس!', 'success');
+        }
+
+        // ============================================================ //
+        // 🎬 إدارة المحاضرات
+        // ============================================================ //
+
+        function refreshLecturesList() {
+            const courses = getCoursesData();
+            const tbody = document.getElementById('lecturesTableBody');
+            let allLectures = [];
+
+            Object.keys(courses).forEach(courseId => {
+                const course = courses[courseId];
+                if (course.lectures) {
+                    course.lectures.forEach(lecture => {
+                        allLectures.push({
+                            ...lecture,
+                            courseId: courseId,
+                            courseTitle: course.title,
+                            courseStatus: course.status
+                        });
+                    });
+                }
+            });
+
+            if (allLectures.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">لا توجد محاضرات</td></tr>';
+                return;
+            }
+
+            allLectures.sort((a, b) => a.id.localeCompare(b.id));
+
+            tbody.innerHTML = '';
+            allLectures.forEach((lecture, index) => {
+                const statusClass = lecture.status === 'active' ? 'active' : 'inactive';
+                const statusText = lecture.status === 'active' ? '✅ منشورة' : '⛔ مخفية';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${lecture.title || 'بدون عنوان'}</td>
+                    <td>${lecture.courseTitle || 'غير محدد'}</td>
+                    <td><code style="background:rgba(0,0,0,0.3);padding:2px 8px;border-radius:4px;font-size:11px;">${lecture.videoId || 'لا يوجد'}</code></td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="edit-btn" onclick="editLecture('${lecture.courseId}','${lecture.id}')"><i class="fas fa-edit"></i></button>
+                            <button class="delete-btn" onclick="deleteLecture('${lecture.courseId}','${lecture.id}')"><i class="fas fa-trash"></i></button>
+                            ${lecture.status === 'active' ? 
+                                `<button class="unpublish-btn" onclick="toggleLectureStatus('${lecture.courseId}','${lecture.id}','inactive')"><i class="fas fa-eye-slash"></i></button>` :
+                                `<button class="publish-btn" onclick="toggleLectureStatus('${lecture.courseId}','${lecture.id}','active')"><i class="fas fa-eye"></i></button>`
+                            }
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleLectureStatus(courseId, lectureId, newStatus) {
+            const courses = getCoursesData();
+            if (courses[courseId] && courses[courseId].lectures) {
+                const lecture = courses[courseId].lectures.find(l => l.id === lectureId);
+                if (lecture) {
+                    lecture.status = newStatus;
+                    saveCoursesData(courses);
+                    syncAllToMainSite();
+                    refreshAllData();
+                    showNotification(`✅ تم ${newStatus === 'active' ? 'نشر' : 'إخفاء'} المحاضرة!`, 'success');
+                }
+            }
+        }
+
+        function openAddLectureModal() {
+            editingLectureId = null;
+            document.getElementById('editLectureCourseId').value = '';
+            document.getElementById('lectureModalTitle').innerHTML = '<i class="fas fa-plus-circle"></i> إضافة محاضرة جديدة';
+            document.getElementById('lectureTitleInput').value = '';
+            document.getElementById('lectureVideoInput').value = '';
+            document.getElementById('lectureDescInput').value = '';
+            document.getElementById('lectureStatusInput').value = 'active';
+
+            const courses = getCoursesData();
+            const select = document.getElementById('lectureCourseSelect');
+            select.innerHTML = '';
+            Object.keys(courses).forEach(id => {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = courses[id].title + ' (' + (courses[id].level || '') + ')';
+                select.appendChild(option);
+            });
+
+            document.getElementById('editLectureId').value = '';
+            document.getElementById('lectureModal').style.display = 'flex';
+        }
+
+        function editLecture(courseId, lectureId) {
+            const courses = getCoursesData();
+            const course = courses[courseId];
+            if (!course) { showNotification('الكورس غير موجود!', 'error'); return; }
+
+            const lecture = course.lectures.find(l => l.id === lectureId);
+            if (!lecture) { showNotification('المحاضرة غير موجودة!', 'error'); return; }
+
+            editingLectureId = lectureId;
+            document.getElementById('lectureModalTitle').innerHTML = '<i class="fas fa-edit"></i> تعديل المحاضرة';
+            document.getElementById('lectureTitleInput').value = lecture.title || '';
+            document.getElementById('lectureVideoInput').value = lecture.videoId || '';
+            document.getElementById('lectureDescInput').value = lecture.description || '';
+            document.getElementById('lectureStatusInput').value = lecture.status || 'active';
+            document.getElementById('editLectureId').value = lectureId;
+            document.getElementById('editLectureCourseId').value = courseId;
+
+            const select = document.getElementById('lectureCourseSelect');
+            select.innerHTML = '';
+            Object.keys(courses).forEach(id => {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = courses[id].title + ' (' + (courses[id].level || '') + ')';
+                if (id === courseId) option.selected = true;
+                select.appendChild(option);
+            });
+
+            document.getElementById('lectureModal').style.display = 'flex';
+        }
+
+        function saveLecture() {
+            const courses = getCoursesData();
+            const courseId = document.getElementById('lectureCourseSelect').value;
+            const lectureId = document.getElementById('editLectureId').value;
+            const title = document.getElementById('lectureTitleInput').value.trim();
+            const videoId = document.getElementById('lectureVideoInput').value.trim();
+            const description = document.getElementById('lectureDescInput').value.trim();
+            const status = document.getElementById('lectureStatusInput').value;
+
+            if (!courseId) { showNotification('يرجى اختيار الكورس!', 'error'); return; }
+            if (!title) { showNotification('يرجى إدخال عنوان المحاضرة!', 'error'); return; }
+            if (!videoId) { showNotification('يرجى إدخال رابط الفيديو!', 'error'); return; }
+
+            if (!courses[courseId]) { showNotification('الكورس غير موجود!', 'error'); return; }
+
+            let newLectureId = lectureId;
+            if (!lectureId) {
+                newLectureId = 'lec_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
+                const newLecture = {
+                    id: newLectureId,
+                    title: title,
+                    videoId: videoId,
+                    description: description || 'لا يوجد وصف',
+                    status: status
+                };
+                if (!courses[courseId].lectures) courses[courseId].lectures = [];
+                courses[courseId].lectures.push(newLecture);
+            } else {
+                const lecture = courses[courseId].lectures.find(l => l.id === lectureId);
+                if (lecture) {
+                    lecture.title = title;
+                    lecture.videoId = videoId;
+                    lecture.description = description || 'لا يوجد وصف';
+                    lecture.status = status;
+                }
+            }
+
+            saveCoursesData(courses);
+            closeModal('lectureModal');
+            syncAllToMainSite();
+            refreshAllData();
+            showNotification('✅ تم حفظ المحاضرة ومزامنتها مع الموقع بنجاح!', 'success');
+        }
+
+        function deleteLecture(courseId, lectureId) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذه المحاضرة؟')) return;
+            const courses = getCoursesData();
+            if (courses[courseId] && courses[courseId].lectures) {
+                courses[courseId].lectures = courses[courseId].lectures.filter(l => l.id !== lectureId);
+                saveCoursesData(courses);
+                syncAllToMainSite();
+                refreshAllData();
+                showNotification('🗑️ تم حذف المحاضرة!', 'success');
+            }
+        }
+
+        // ============================================================ //
+        // ⭐ إدارة التقييمات
+        // ============================================================ //
+
+        function refreshRatingsList() {
+            const ratings = getRatingsData();
+            const tbody = document.getElementById('ratingsTableBody');
+
+            const total = ratings.length;
+            let sum = 0;
+            let counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+
+            ratings.forEach(r => {
+                sum += r.rating;
+                if (counts[r.rating] !== undefined) counts[r.rating]++;
+            });
+
+            const avg = total > 0 ? sum / total : 0;
+
+            document.getElementById('ratingAvgDisplay').innerText = avg.toFixed(1);
+            document.getElementById('ratingCountDisplay').innerText = total;
+            document.getElementById('rating5Count').innerText = counts[5] || 0;
+            document.getElementById('rating4Count').innerText = counts[4] || 0;
+            document.getElementById('rating3Count').innerText = counts[3] || 0;
+            document.getElementById('rating2Count').innerText = counts[2] || 0;
+            document.getElementById('rating1Count').innerText = counts[1] || 0;
+
+            if (ratings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="no-data">لا توجد تقييمات</td></tr>';
+                return;
+            }
+
+            ratings.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            tbody.innerHTML = '';
+            ratings.forEach((r, index) => {
+                const stars = '⭐'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${r.student || 'غير معروف'}</td>
+                    <td>
+                        <div class="stars-display">
+                            <span>${stars}</span>
+                            <span class="rating-text">(${r.rating}/5)</span>
+                        </div>
+                    </td>
+                    <td>${new Date(r.date).toLocaleString('ar-EG', { hour12: true })}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="delete-btn" onclick="deleteRating(${index})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteRating(index) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذا التقييم؟')) return;
+            const ratings = getRatingsData();
+            ratings.splice(index, 1);
+            saveRatingsData(ratings);
+            refreshAllData();
+            showNotification('🗑️ تم حذف التقييم!', 'success');
+        }
+
+        function clearAllRatings() {
+            if (!confirm('⚠️ هل أنت متأكد من مسح جميع التقييمات؟')) return;
+            saveRatingsData([]);
+            refreshAllData();
+            showNotification('🗑️ تم مسح جميع التقييمات!', 'success');
+        }
+
+        function exportRatingsData() {
+            const ratings = getRatingsData();
+            if (ratings.length === 0) { showNotification('لا توجد بيانات!', 'error'); return; }
+            let csv = 'الطالب,الهاتف,التقييم,التاريخ\n';
+            ratings.forEach(r => {
+                csv += `${r.student || ''},${r.phone || ''},${r.rating},${r.date}\n`;
+            });
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `تقييمات_المنصة_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            showNotification('✅ تم تصدير التقييمات!', 'success');
+        }
+
+        // ============================================================ //
+        // 💬 المنتدى مع التحكم في الردود
+        // ============================================================ //
+
+        function refreshForumList() {
+            const posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            const tbody = document.getElementById('forumTableBody');
+
+            if (posts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">لا توجد مشاركات</td></tr>';
+                return;
+            }
+
+            // ترتيب حسب التاريخ (الأحدث أولاً)
+            posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            tbody.innerHTML = '';
+            posts.forEach((post, index) => {
+                const commentsCount = (post.comments || []).length;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${post.content ? post.content.substring(0, 40) + (post.content.length > 40 ? '...' : '') : 'بدون محتوى'}</td>
+                    <td>${post.author || 'غير معروف'}</td>
+                    <td>
+                        ${commentsCount} رد
+                        ${commentsCount > 0 ? `<button class="view-btn" onclick="viewForumPostComments(${post.id})" style="font-size:10px;padding:2px 6px;"><i class="fas fa-comment"></i> عرض</button>` : ''}
+                    </td>
+                    <td>${new Date(post.createdAt).toLocaleString('ar-EG', { hour12: true })}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="delete-btn" onclick="deleteForumPost(${post.id})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function viewForumPostComments(postId) {
+            const posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            const post = posts.find(p => p.id === postId);
+            if (!post) { showNotification('المنشور غير موجود!', 'error'); return; }
+
+            let commentsHTML = '';
+            if (post.comments && post.comments.length > 0) {
+                post.comments.forEach((comment, idx) => {
+                    commentsHTML += `
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.03);">
+                            <div>
+                                <strong style="color:#ffcc00;">${comment.author}</strong>
+                                <span style="color:#e2e8f0;font-size:14px;margin-right:10px;">${comment.text}</span>
+                            </div>
+                            <button class="delete-btn" onclick="deleteForumComment(${postId}, ${idx})" style="font-size:10px;padding:2px 8px;"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                });
+            } else {
+                commentsHTML = '<p class="text-muted">لا توجد ردود على هذا المنشور</p>';
+            }
+
+            // عرض في مودال مؤقت
+            const modal = document.createElement('div');
+            modal.className = 'admin-modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width:600px;">
+                    <button class="modal-close" onclick="this.closest('.admin-modal').remove()">&times;</button>
+                    <div class="modal-title"><i class="fas fa-comments"></i> الردود على المنشور</div>
+                    <div style="padding:10px;background:rgba(0,0,0,0.2);border-radius:8px;margin-bottom:15px;color:var(--text-muted);">
+                        <strong style="color:#00bfff;">${post.author}</strong>
+                        <p style="margin-top:5px;color:#e2e8f0;">${post.content}</p>
+                    </div>
+                    <div style="max-height:300px;overflow-y:auto;">
+                        ${commentsHTML}
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-close" onclick="this.closest('.admin-modal').remove()">إغلاق</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function deleteForumPost(postId) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذا المنشور وجميع ردوده؟')) return;
+            let posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            posts = posts.filter(p => p.id !== postId);
+            localStorage.setItem('forum_posts_db', JSON.stringify(posts));
+            refreshAllData();
+            showNotification('🗑️ تم حذف المنشور!', 'success');
+        }
+
+        function deleteForumComment(postId, commentIndex) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذا الرد؟')) return;
+            let posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            const postIndex = posts.findIndex(p => p.id === postId);
+            if (postIndex !== -1 && posts[postIndex].comments) {
+                posts[postIndex].comments.splice(commentIndex, 1);
+                localStorage.setItem('forum_posts_db', JSON.stringify(posts));
+                refreshAllData();
+                showNotification('🗑️ تم حذف الرد!', 'success');
+            }
+        }
+
+        function exportForumData() {
+            const posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            if (posts.length === 0) { showNotification('لا توجد بيانات!', 'error'); return; }
+            let csv = 'الطالب,السؤال,الردود,التاريخ\n';
+            posts.forEach(p => {
+                csv +=
+                    `${p.author || ''},${p.content || ''},${(p.comments || []).length},${new Date(p.createdAt).toLocaleString('ar-EG')}\n`;
+            });
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `منتدى_المنصة_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            showNotification('✅ تم التصدير!', 'success');
+        }
+
+        // ============================================================ //
+        // 💳 الفواتير
+        // ============================================================ //
+
+        function refreshBillingList() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            const tbody = document.getElementById('billingTableBody');
+            let allBills = [];
+
+            students.forEach(student => {
+                if (student.billingHistory) {
+                    student.billingHistory.forEach(bill => {
+                        allBills.push({ ...bill, studentName: student.name || 'غير معروف' });
+                    });
+                }
+            });
+
+            if (allBills.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">لا توجد فواتير</td></tr>';
+                return;
+            }
+
+            allBills.sort((a, b) => new Date(b.time) - new Date(a.time));
+            tbody.innerHTML = '';
+            allBills.slice(0, 50).forEach((bill) => {
+                const statusClass = bill.status === 'approved' ? 'approved' : 'pending';
+                const statusText = bill.status === 'approved' ? '✅ مدفوع' : '⏳ قيد المراجعة';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${bill.invoiceNumber || bill.id || 'غير معروف'}</td>
+                    <td>${bill.studentName}</td>
+                    <td>${bill.method || 'غير معروف'}</td>
+                    <td>${bill.time || 'غير محدد'}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>${(bill.amount || 0).toFixed(2)} جنيه</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportBillingData() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            let allBills = [];
+            students.forEach(student => {
+                if (student.billingHistory) {
+                    student.billingHistory.forEach(bill => {
+                        allBills.push({
+                            student: student.name || 'غير معروف',
+                            phone: student.phone,
+                            invoice: bill.invoiceNumber || bill.id,
+                            method: bill.method || 'غير معروف',
+                            time: bill.time || 'غير محدد',
+                            status: bill.status === 'approved' ? 'مدفوع' : 'قيد المراجعة',
+                            amount: bill.amount || 0
+                        });
+                    });
+                }
+            });
+            if (allBills.length === 0) { showNotification('لا توجد فواتير!', 'error'); return; }
+            let csv = 'الطالب,الهاتف,رقم الفاتورة,طريقة الدفع,التاريخ,الحالة,المبلغ\n';
+            allBills.forEach(b => {
+                csv +=
+                    `${b.student},${b.phone},${b.invoice},${b.method},${b.time},${b.status},${b.amount}\n`;
+            });
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `الفواتير_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            showNotification('✅ تم التصدير!', 'success');
+        }
+
+        // ============================================================ //
+        // 💰 المحافظ
+        // ============================================================ //
+
+        function refreshWalletList() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            const tbody = document.getElementById('walletTableBody');
+            if (students.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="no-data">لا توجد بيانات</td></tr>';
+                return;
+            }
+            students.sort((a, b) => (b.walletBalance || 0) - (a.walletBalance || 0));
+            tbody.innerHTML = '';
+            students.forEach((student, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${student.name || 'غير معروف'}</td>
+                    <td>${student.phone}</td>
+                    <td style="color:#ffcc00;font-weight:700;">${(student.walletBalance || 0).toFixed(2)} جنيه</td>
+                    <td>${(student.purchasedCourses || []).length} كورس</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ============================================================ //
+        // 📊 النشاطات الأخيرة
+        // ============================================================ //
+
+        function updateRecentActivities() {
+            const container = document.getElementById('recentActivities');
+            const activities = [];
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+
+            students.forEach(student => {
+                if (student.billingHistory && student.billingHistory.length > 0) {
+                    student.billingHistory.slice(0, 2).forEach(bill => {
+                        activities.push({
+                            text: `💰 ${student.name} قام بـ ${bill.method} بقيمة ${bill.amount} جنيه`,
+                            time: bill.time || 'منذ قليل'
+                        });
+                    });
+                }
+            });
+
+            const posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            posts.slice(0, 3).forEach(post => {
+                activities.push({
+                    text: `💬 ${post.author} نشر سؤالاً في المنتدى`,
+                    time: new Date(post.createdAt).toLocaleString('ar-EG', { hour12: true })
+                });
+            });
+
+            const ratings = getRatingsData();
+            ratings.slice(0, 3).forEach(r => {
+                activities.push({
+                    text: `⭐ ${r.student} قيم المنصة بـ ${r.rating} نجوم`,
+                    time: new Date(r.date).toLocaleString('ar-EG', { hour12: true })
+                });
+            });
+
+            const payments = getPaymentsData();
+            const pendingPayments = payments.filter(p => p.status === 'pending');
+            pendingPayments.slice(0, 2).forEach(p => {
+                activities.push({
+                    text: `💳 ${p.student} طلب شحن رصيد بقيمة ${p.amount} جنيه (${p.method})`,
+                    time: new Date(p.date).toLocaleString('ar-EG', { hour12: true })
+                });
+            });
+
+            if (activities.length === 0) {
+                container.innerHTML = '<p class="no-data">لا توجد نشاطات حتى الآن</p>';
+                return;
+            }
+
+            activities.sort((a, b) => {
+                if (a.time === 'منذ قليل') return -1;
+                if (b.time === 'منذ قليل') return 1;
+                return 0;
+            });
+
+            container.innerHTML = '';
+            activities.slice(0, 8).forEach(activity => {
+                const div = document.createElement('div');
+                div.style.cssText =
+                    'padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;';
+                div.innerHTML = `
+                    <span style="color:#e2e8f0;font-size:13px;">${activity.text}</span>
+                    <span style="color:var(--text-muted);font-size:11px;">${activity.time}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // ============================================================ //
+        // ⚙️ إعدادات الموقع
+        // ============================================================ //
+
+        function updateSettings() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            const courses = getCoursesData();
+            const posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            const ratings = getRatingsData();
+
+            let totalRevenue = 0;
+            let pendingExemptions = 0;
+            let totalLectures = 0;
+
+            students.forEach(student => {
+                totalRevenue += (student.walletBalance || 0);
+                if (student.billingHistory) {
+                    student.billingHistory.forEach(bill => {
+                        if (bill.status === 'approved') totalRevenue += (bill.amount || 0);
+                    });
+                }
+                const ex = JSON.parse(localStorage.getItem('exemption_request_' + student.phone));
+                if (ex && ex.status === 'pending') pendingExemptions++;
+            });
+
+            Object.keys(courses).forEach(id => {
+                if (courses[id].lectures) {
+                    courses[id].lectures.forEach(l => {
+                        if (l.status !== 'inactive') totalLectures++;
+                    });
+                }
+            });
+
+            let avgRating = 0;
+            if (ratings.length > 0) {
+                const sum = ratings.reduce((acc, r) => acc + r.rating, 0);
+                avgRating = sum / ratings.length;
+            }
+
+            document.getElementById('settingsTotalStudents').innerText = students.length;
+            document.getElementById('settingsActiveStudents').innerText = students.filter(s => s.status === 'approved')
+                .length;
+            document.getElementById('settingsPendingExemptions').innerText = pendingExemptions;
+            document.getElementById('settingsRevenue').innerText = totalRevenue.toFixed(2) + ' جنيه';
+            document.getElementById('settingsCourses').innerText = Object.keys(courses).filter(id => courses[id].status !==
+                'inactive').length;
+            document.getElementById('settingsLectures').innerText = totalLectures;
+            document.getElementById('settingsForumPosts').innerText = posts.length;
+            document.getElementById('settingsAvgRating').innerText = avgRating.toFixed(1);
+        }
+
+        // ============================================================ //
+        // 🏷️ تحديث الباجات
+        // ============================================================ //
+
+        function updateBadges() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            document.getElementById('studentsBadge').innerText = students.length;
+
+            let exemptions = 0;
+            students.forEach(student => {
+                const ex = JSON.parse(localStorage.getItem('exemption_request_' + student.phone));
+                if (ex && ex.status === 'pending') exemptions++;
+            });
+            document.getElementById('exemptionsBadge').innerText = exemptions;
+
+            const payments = getPaymentsData();
+            const pendingPayments = payments.filter(p => p.status === 'pending').length;
+            document.getElementById('paymentsBadge').innerText = pendingPayments;
+
+            const courses = getCoursesData();
+            document.getElementById('coursesBadge').innerText = Object.keys(courses).filter(id => courses[id].status !==
+                'inactive').length;
+
+            let totalLectures = 0;
+            Object.keys(courses).forEach(id => {
+                if (courses[id].lectures) {
+                    courses[id].lectures.forEach(l => {
+                        if (l.status !== 'inactive') totalLectures++;
+                    });
+                }
+            });
+            document.getElementById('lecturesBadge').innerText = totalLectures;
+
+            const posts = JSON.parse(localStorage.getItem('forum_posts_db')) || [];
+            document.getElementById('forumBadge').innerText = posts.length;
+
+            let bills = 0;
+            students.forEach(student => {
+                if (student.billingHistory) bills += student.billingHistory.length;
+            });
+            document.getElementById('billingBadge').innerText = bills;
+
+            const ratings = getRatingsData();
+            document.getElementById('ratingsBadge').innerText = ratings.length;
+        }
+
+        // ============================================================ //
+        // 🔄 تبديل التبويبات
+        // ============================================================ //
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sidebar-menu .menu-item').forEach(el => el.classList.remove('active'));
+
+            const targetTab = document.getElementById('tab-' + tabName);
+            if (targetTab) targetTab.classList.add('active');
+
+            document.querySelectorAll('.sidebar-menu .menu-item').forEach(el => {
+                const text = el.textContent.trim();
+                const labels = {
+                    'dashboard': 'نظرة عامة',
+                    'students': 'الطلاب',
+                    'exemptions': 'الإعفاءات',
+                    'payments': 'مدفوعات',
+                    'courses': 'الكورسات',
+                    'lectures': 'المحاضرات',
+                    'ratings': 'التقييمات',
+                    'forum': 'المنتدى',
+                    'billing': 'الفواتير',
+                    'wallet': 'المحافظ',
+                    'settings': 'إعدادات'
+                };
+                if (text.includes(labels[tabName] || '')) el.classList.add('active');
+            });
+
+            const titles = {
+                'dashboard': 'نظرة عامة',
+                'students': 'إدارة الطلاب',
+                'exemptions': 'طلبات الإعفاء',
+                'payments': 'طلبات الدفع والتحويلات',
+                'courses': 'إدارة الكورسات',
+                'lectures': 'إدارة المحاضرات',
+                'ratings': 'تقييمات المنصة',
+                'forum': 'منتدى الطلبة',
+                'billing': 'الفواتير والمعاملات',
+                'wallet': 'المحافظ والأرصدة',
+                'settings': 'إعدادات الموقع'
+            };
+            document.getElementById('pageTitle').innerHTML =
+                `<i class="fas fa-${getTabIcon(tabName)}"></i> ${titles[tabName] || tabName}`;
+            document.getElementById('pageSubtitle').innerText = `إدارة ${titles[tabName] || tabName} للمنصة`;
+
+            switch (tabName) {
+                case 'dashboard':
+                    updateDashboardStats();
+                    updateRecentActivities();
+                    break;
+                case 'students':
+                    refreshStudentsList();
+                    break;
+                case 'exemptions':
+                    refreshExemptionsList();
+                    break;
+                case 'payments':
+                    refreshPaymentsList();
+                    break;
+                case 'courses':
+                    refreshCoursesList();
+                    break;
+                case 'lectures':
+                    refreshLecturesList();
+                    break;
+                case 'ratings':
+                    refreshRatingsList();
+                    break;
+                case 'forum':
+                    refreshForumList();
+                    break;
+                case 'billing':
+                    refreshBillingList();
+                    break;
+                case 'wallet':
+                    refreshWalletList();
+                    break;
+                case 'settings':
+                    updateSettings();
+                    break;
+            }
+        }
+
+        function getTabIcon(tabName) {
+            const icons = {
+                'dashboard': 'chart-pie',
+                'students': 'users',
+                'exemptions': 'hand-holding-heart',
+                'payments': 'credit-card',
+                'courses': 'book-open',
+                'lectures': 'video',
+                'ratings': 'star',
+                'forum': 'comments',
+                'billing': 'receipt',
+                'wallet': 'wallet',
+                'settings': 'cog'
+            };
+            return icons[tabName] || 'circle';
+        }
+
+        // ============================================================ //
+        // 🔔 الإشعارات
+        // ============================================================ //
+
+        function showNotification(text, type = 'success') {
+            const colors = { success: '#10b981', error: '#ef4444', info: '#f59e0b' };
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position:fixed; top:20px; right:20px; z-index:999999;
+                background:${colors[type] || '#10b981'}; color:white;
+                padding:14px 24px; border-radius:12px; font-weight:700;
+                box-shadow:0 8px 40px rgba(0,0,0,0.4);
+                animation:slideInRight 0.5s ease forwards;
+                direction:rtl; max-width:90%; font-size:14px;
+                display:flex; align-items:center; gap:10px;
+            `;
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+            notification.innerHTML = `${icon} ${text}`;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease forwards';
+                setTimeout(() => notification.remove(), 500);
+            }, 4000);
+        }
+
+        // ============================================================ //
+        // 🎛️ إعدادات الموقع - التبديل
+        // ============================================================ //
+
+        function toggleSetting(element) {
+            element.classList.toggle('active');
+            const isActive = element.classList.contains('active');
+            const parent = element.closest('.settings-item');
+            const label = parent ? parent.querySelector('.label')?.innerText : '';
+
+            if (label === 'الوضع المظلم') {
+                if (isActive) {
+                    document.body.classList.remove('light-mode');
+                    localStorage.setItem('theme', 'dark');
+                    showNotification('🌙 تم تفعيل الوضع المظلم', 'success');
+                } else {
+                    document.body.classList.add('light-mode');
+                    localStorage.setItem('theme', 'light');
+                    showNotification('☀️ تم تفعيل الوضع المضيء', 'success');
+                }
+            } else if (label === 'الوضع المضيء') {
+                if (isActive) {
+                    document.body.classList.add('light-mode');
+                    localStorage.setItem('theme', 'light');
+                    showNotification('☀️ تم تفعيل الوضع المضيء', 'success');
+                } else {
+                    document.body.classList.remove('light-mode');
+                    localStorage.setItem('theme', 'dark');
+                    showNotification('🌙 تم تفعيل الوضع المظلم', 'success');
+                }
+            }
+        }
+
+        // ============================================================ //
+        // 💾 تصدير جميع البيانات
+        // ============================================================ //
+
+        function exportAllData() {
+            const data = {
+                students: JSON.parse(localStorage.getItem('students_db')) || [],
+                courses: getCoursesData(),
+                ratings: getRatingsData(),
+                payments: getPaymentsData(),
+                forum: JSON.parse(localStorage.getItem('forum_posts_db')) || [],
+                exemptions: getAllExemptions(),
+                timestamp: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `بيانات_المنصة_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            showNotification('✅ تم تصدير جميع البيانات!', 'success');
+        }
+
+        function getAllExemptions() {
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            const exemptions = [];
+            students.forEach(student => {
+                const ex = JSON.parse(localStorage.getItem('exemption_request_' + student.phone));
+                if (ex) exemptions.push(ex);
+            });
+            return exemptions;
+        }
+
+        // ============================================================ //
+        // 🗑️ مسح جميع البيانات
+        // ============================================================ //
+
+        function clearAllData() {
+            if (!confirm('⚠️ تحذير شديد! أنت على وشك مسح جميع بيانات المنصة. هل أنت متأكد?')) return;
+            if (!confirm('‼️ تأكيد نهائي: هل أنت متأكد 100% من رغبتك في مسح كل شيء؟')) return;
+
+            localStorage.removeItem('students_db');
+            localStorage.removeItem('admin_courses_data');
+            localStorage.removeItem('forum_posts_db');
+            localStorage.removeItem('platform_ratings');
+            localStorage.removeItem('payment_requests');
+            localStorage.removeItem('courseLecturesData');
+
+            const students = JSON.parse(localStorage.getItem('students_db')) || [];
+            students.forEach(student => {
+                localStorage.removeItem('exemption_request_' + student.phone);
+            });
+
+            refreshAllData();
+            showNotification('🗑️ تم مسح جميع البيانات بنجاح!', 'success');
+        }
+
+        // ============================================================ //
+        // 🔧 دوال مساعدة
+        // ============================================================ //
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function adminLogout() {
+            if (!confirm('تسجيل الخروج من لوحة التحكم؟')) return;
+            localStorage.removeItem('admin_session');
+            localStorage.removeItem('active_session_student');
+            window.location.href = 'index.html';
+        }
+
+        // ============================================================ //
+        // 🚀 تحميل الصفحة
+        // ============================================================ //
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAdminSession();
+            updateDateTime();
+            setInterval(updateDateTime, 10000);
+
+            if (!localStorage.getItem('admin_courses_data')) {
+                localStorage.setItem('admin_courses_data', JSON.stringify(DEFAULT_COURSES));
+                localStorage.setItem('courseLecturesData', JSON.stringify(DEFAULT_COURSES));
+                if (window.courseLecturesData) {
+                    window.courseLecturesData = DEFAULT_COURSES;
+                }
+            }
+
+            refreshAllData();
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            document.querySelectorAll('.admin-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) this.style.display = 'none';
+                });
+            });
+
+            showNotification('🚀 مرحباً بك في لوحة التحكم المتقدمة!', 'success');
+        });
+
+        // جعل الدوال عامة
+        window.switchTab = switchTab;
+        window.refreshAllData = refreshAllData;
+        window.refreshStudentsList = refreshStudentsList;
+        window.refreshExemptionsList = refreshExemptionsList;
+        window.refreshPaymentsList = refreshPaymentsList;
+        window.refreshCoursesList = refreshCoursesList;
+        window.refreshLecturesList = refreshLecturesList;
+        window.refreshRatingsList = refreshRatingsList;
+        window.refreshForumList = refreshForumList;
+        window.refreshBillingList = refreshBillingList;
+        window.refreshWalletList = refreshWalletList;
+        window.updateDashboardStats = updateDashboardStats;
+        window.updateBadges = updateBadges;
+        window.updateSettings = updateSettings;
+        window.viewStudent = viewStudent;
+        window.deleteStudent = deleteStudent;
+        window.deleteStudentFromModal = deleteStudentFromModal;
+        window.viewExemption = viewExemption;
+        window.viewExemptionImage = viewExemptionImage;
+        window.approveExemption = approveExemption;
+        window.rejectExemption = rejectExemption;
+        window.approveExemptionFromModal = approveExemptionFromModal;
+        window.rejectExemptionFromModal = rejectExemptionFromModal;
+        window.viewPaymentImage = viewPaymentImage;
+        window.approvePayment = approvePayment;
+        window.rejectPayment = rejectPayment;
+        window.deletePayment = deletePayment;
+        window.openAddCourseModal = openAddCourseModal;
+        window.editCourse = editCourse;
+        window.saveCourse = saveCourse;
+        window.deleteCourse = deleteCourse;
+        window.toggleCourseStatus = toggleCourseStatus;
+        window.openAddLectureModal = openAddLectureModal;
+        window.editLecture = editLecture;
+        window.saveLecture = saveLecture;
+        window.deleteLecture = deleteLecture;
+        window.toggleLectureStatus = toggleLectureStatus;
+        window.deleteRating = deleteRating;
+        window.clearAllRatings = clearAllRatings;
+        window.exportRatingsData = exportRatingsData;
+        window.viewForumPostComments = viewForumPostComments;
+        window.deleteForumPost = deleteForumPost;
+        window.deleteForumComment = deleteForumComment;
+        window.exportForumData = exportForumData;
+        window.adminLogout = adminLogout;
+        window.showNotification = showNotification;
+        window.closeModal = closeModal;
+        window.filterStudents = filterStudents;
+        window.exportStudentsData = exportStudentsData;
+        window.exportBillingData = exportBillingData;
+        window.syncAllToMainSite = syncAllToMainSite;
+        window.toggleSetting = toggleSetting;
+        window.exportAllData = exportAllData;
+        window.clearAllData = clearAllData;
+        window.checkAdminSession = checkAdminSession;
+        window.getCoursesData = getCoursesData;
+        window.saveCoursesData = saveCoursesData;
+        window.getRatingsData = getRatingsData;
+        window.saveRatingsData = saveRatingsData;
+        window.getPaymentsData = getPaymentsData;
+        window.savePaymentsData = savePaymentsData;
+    </script>
+
+</body>
+</html>
